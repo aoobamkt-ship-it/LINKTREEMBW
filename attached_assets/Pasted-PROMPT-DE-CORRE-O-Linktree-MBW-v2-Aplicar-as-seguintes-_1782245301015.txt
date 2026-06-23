@@ -1,0 +1,79 @@
+PROMPT DE CORREÇÃO — Linktree MBW (v2)
+
+Aplicar as seguintes correções na página de Linktree (/equipe) já gerada anteriormente.
+
+
+CORREÇÃO 1 — Logo MBW em PNG no lugar do texto genérico
+
+Onde hoje está o texto "MBW" no header da página, substituir por uma logo em formato PNG.
+
+
+Caminho esperado do arquivo: /assets/logo-mbw.png (ou pasta de assets já usada no projeto — ajustar caminho se o padrão do projeto for diferente)
+Tamanho sugerido: altura entre 40px e 56px no header, largura automática mantendo proporção (height: 48px; width: auto;)
+Centralizado no topo da página, acima do título "Nossa Equipe de Especialistas"
+Caso o arquivo ainda não exista na pasta de assets, deixar o <img> já apontando para esse caminho — ele será enviado em seguida
+
+
+CORREÇÃO 2 — Logo AOOBA em PNG no rodapé, clicável
+
+Substituir o texto "Feito por AOOBA Mkt" no rodapé por uma logo em PNG, mantendo a mesma área/proporção visual que o texto ocupava.
+
+
+Caminho esperado do arquivo: /assets/logo-aooba.png
+A logo deve ficar dentro de um link <a> que abre https://aoobamkt.com.br em nova aba (target="_blank", rel="noopener noreferrer")
+Efeito hover: leve opacidade reduzida (opacity: 0.75) ou leve scale-up ao passar o mouse, igual ao padrão já usado nos outros links dourados do site
+Tamanho sugerido: altura entre 28px e 36px, mantendo proporção, mais discreta que a logo MBW do header
+Manter um texto pequeno ao lado, se fizer sentido visualmente: "Desenvolvido por" + logo (em vez de "Desenvolvido por AOOBA Mkt" todo em texto)
+
+
+CORREÇÃO 3 — Avatar circular: estrutura pronta para receber fotos reais
+
+Hoje cada card (incluindo o da Dra. Fernanda) usa um ícone genérico de avatar (outline de pessoa, fundo escuro, borda dourada fina — conforme referência visual anexada). Preparar a estrutura para receber a foto real de cada profissional, no mesmo formato visual do ícone atual:
+
+
+Formato: círculo perfeito, proporção 1:1 (border-radius: 50%, aspect-ratio: 1/1)
+A imagem deve usar object-fit: cover e object-position ajustável individualmente por profissional (não fixar um valor único — algumas fotos vão precisar de top center, outras de center center, dependendo do enquadramento original). Deixar comentário no código indicando que o object-position de cada <img> deve ser revisado manualmente após o upload das fotos reais, para garantir que nenhum rosto ou parte importante da foto fique cortado
+Borda fina ao redor do círculo: dourada (#C9A84C) para os 15 profissionais da lista geral, verde (#617A6A) exclusivamente para a Dra. Fernanda Bento
+Caminho esperado dos arquivos: /assets/equipe/[nome-do-profissional].png (ex: /assets/equipe/fernanda-bento.png, /assets/equipe/thiago-viana.png) — usar nomes em minúsculo, sem acento, com hífen entre nome e sobrenome, para todos os 16 profissionais
+Enquanto a foto real não for enviada para o caminho correspondente, manter o ícone outline genérico atual como fallback visual (não deixar quebrado/sem imagem)
+
+
+CORREÇÃO 4 — Especialidade do João Pedro Diniz
+
+Trocar o subtítulo do card de "João Pedro Diniz" de:
+
+
+Advogado · Planejamento Patrimonial
+
+
+Para:
+
+
+Advogado MBW
+
+
+
+Resumo dos arquivos que serão enviados separadamente para a pasta de assets do projeto
+
+
+/assets/logo-mbw.png
+/assets/logo-aooba.png
+/assets/equipe/fernanda-bento.png
+/assets/equipe/thiago-viana.png
+/assets/equipe/marcio-magnani.png
+/assets/equipe/beta-pilates.png
+/assets/equipe/beatriz-azevedo.png
+/assets/equipe/mariana-guedes.png
+/assets/equipe/halina.png
+/assets/equipe/pedro-tosi.png
+/assets/equipe/maria-claudia-belei.png
+/assets/equipe/laura.png
+/assets/equipe/rafael-malfara.png
+/assets/equipe/luiz-felipe.png
+/assets/equipe/ligia.png
+/assets/equipe/lorena-bravo.png
+/assets/equipe/erika-okada.png
+/assets/equipe/joao-pedro-diniz.png
+
+
+Não é necessário aguardar o envio de todos os arquivos para aplicar essa correção — a estrutura deve já ficar pronta para receber cada imagem no caminho correspondente, com fallback visual atual enquanto isso.
