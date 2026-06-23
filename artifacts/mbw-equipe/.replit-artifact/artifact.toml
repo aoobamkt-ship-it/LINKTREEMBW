@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "MBW — Equipe de Especialistas"
+version = "1.0.0"
+id = "artifacts/mbw-equipe"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 19521
+
+[services.development]
+run = "pnpm --filter @workspace/mbw-equipe run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/mbw-equipe", "run", "build" ]
+publicDir = "artifacts/mbw-equipe/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "19521"
+BASE_PATH = "/"

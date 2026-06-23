@@ -1,0 +1,71 @@
+PROMPT REPLIT — Página de Linktree MBW (Redirecionamento WhatsApp)
+
+Contexto
+
+Criar uma nova rota/página dentro do projeto React/Tailwind já existente da MBW, funcionando como um Linktree institucional. Essa página reúne os 16 profissionais que atendem na MBW, cada um com um botão que abre o WhatsApp dele diretamente (sem mensagem pré-escrita). É uma página separada do site principal, pensada para ser usada como link na bio do Instagram da MBW.
+
+Estrutura da página
+
+Rota: /equipe (ou /contato, ajustar conforme preferir)
+
+Identidade visual: seguir a paleta já estabelecida no site —
+
+
+Fundo: preto #0A0A0A
+Cor de destaque padrão: dourado #C9A84C
+Tipografia: a mesma já usada no site (serifada elegante para títulos, sem-serifa para corpo)
+Sem fotos de nenhum profissional — todos os cards usam apenas iniciais ou um ícone outline genérico de avatar, nunca foto real
+
+
+Topo da página (header):
+
+
+Logo MBW centralizado, pequeno
+Título: "Nossa Equipe de Especialistas" (ou similar)
+Subtítulo curto: "Toque para conversar direto no WhatsApp com o profissional"
+
+
+Card de destaque — Dra. Fernanda Bento (topo, sozinha, visualmente maior que os demais):
+
+
+Largura cheia (ocupa a linha inteira, diferente dos outros cards que ficam em lista)
+Fundo do card em gradiente sutil ou borda usando o verde #617A6A (exclusivo dela — nenhum outro card usa essa cor)
+Nome em destaque: "Dra. Fernanda Bento"
+Subtítulo: "Fundadora · Método Iceberg"
+Botão de WhatsApp com fundo verde #617A6A, texto branco
+Ícone outline de avatar (sem foto), na cor verde
+Leve efeito de escala/glow ao passar o mouse, diferenciando visualmente do resto da lista
+
+
+Lista dos demais 15 profissionais (cards menores, em lista vertical única):
+
+
+Cada card: nome, especialidade, botão/ícone de WhatsApp em dourado #C9A84C
+Ícone outline de avatar genérico (sem foto) em dourado claro
+Hover: leve scale-up e brilho dourado, mesma linguagem do site
+
+
+Lista de profissionais e links
+
+Todos os links devem usar o formato https://wa.me/55XXXXXXXXXXX (DDI 55 + DDD + número, sem espaços, traços ou parênteses). Já convertido abaixo:
+
+NomeEspecialidadeLink WhatsAppDra. Fernanda Bento (destaque)Fundadora · Método Iceberghttps://wa.me/5514998816810Dr. Thiago VianaNutricionistahttps://wa.me/5514998220707Márcio MagnaniNutricionista · Mediterraneum Nutritionhttps://wa.me/5514991758101Beta Pilates (Roberta Venanzoni)Pilateshttps://wa.me/5514997812428Beatriz AzevedoFisioterapia e Reabilitaçãohttps://wa.me/5514997728799Mariana GuedesPsicóloga / Neuropsicólogahttps://wa.me/5514997050057HalinaNutricionistahttps://wa.me/5514997252212Pedro TosiOrtopedistahttps://wa.me/5514996212577Maria Cláudia BeleiGeriatrahttps://wa.me/5514996271773LauraEsteticistahttps://wa.me/5514991322260Rafael MalfaráOsteopatahttps://wa.me/5511972105473Luiz FelipeDentista Estéticohttps://wa.me/5514996598687LigiaEnfermagemhttps://wa.me/5514996217581Dra. Lorena BravoDentistahttps://wa.me/5514996346968Dra. Erika OkadaOtorrinolaringologistahttps://wa.me/5514997092317João Pedro DinizAdvogado · Planejamento Patrimonialhttps://wa.me/5514996365510
+
+Ordem de exibição: Fernanda Bento sempre no topo, isolada. Os demais 15 podem seguir a ordem da tabela acima ou ordem alfabética — manter consistência.
+
+Rodapé da página:
+
+
+Link de volta para o site institucional completo da MBW (rota / ou home)
+Texto: "Conheça o espaço MBW" com seta ou ícone
+Crédito discreto: "Desenvolvido por AOOBA Mkt" em dourado sobre preto, como no resto do site
+
+
+Comportamento técnico
+
+
+Cada botão de profissional abre o link wa.me em nova aba (target="_blank", rel="noopener noreferrer")
+Página 100% responsiva — mobile first, já que será acessada majoritariamente pelo link da bio do Instagram
+Sem formulários, sem campos de input — é uma página puramente de redirecionamento
+Sem CTAs de "agendar consulta" ou qualquer linguagem que sugira agendamento direto de paciente — a MBW não agenda, apenas conecta ao profissional
+Manter o mesmo favicon, fontes e componentes de cabeçalho/rodapé já usados no restante do site para consistência de marca
