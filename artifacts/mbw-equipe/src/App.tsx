@@ -16,8 +16,8 @@ const professionals = [
     name: "Dr. Thiago Viana",
     specialty: "Nutricionista",
     link: "https://wa.me/5514998220707",
-    photo: "/assets/equipe/thiago-viana.png",
-    // object-position: center top — head centered, portrait framing
+    photo: "/assets/equipe/thiago-viana.jpg",
+    // object-position: center top — portrait in warm office with gold light fixtures
     objectPosition: "center top",
   },
   {
@@ -56,16 +56,16 @@ const professionals = [
     name: "Halina",
     specialty: "Nutricionista",
     link: "https://wa.me/5514997252212",
-    photo: "/assets/equipe/halina.png",
-    // object-position: center center — professional coat, centered
-    objectPosition: "center center",
+    photo: "/assets/equipe/ligia.jpg",
+    // object-position: center top — Halina, foto foi identificada com nome trocado
+    objectPosition: "center top",
   },
   {
     name: "Pedro Tosi",
     specialty: "Ortopedista",
     link: "https://wa.me/5514996212577",
-    photo: null,
-    // No photo sent yet — using icon fallback
+    photo: "/assets/equipe/pedro-tosi.png",
+    // object-position: center center — man in navy blazer, centered portrait
     objectPosition: "center center",
   },
   {
@@ -104,8 +104,8 @@ const professionals = [
     name: "Ligia",
     specialty: "Enfermagem",
     link: "https://wa.me/5514996217581",
-    photo: "/assets/equipe/ligia.jpg",
-    // object-position: center top — seated, head in upper portion
+    photo: "/assets/equipe/halina.png",
+    // object-position: center top — Ligia, foto foi identificada com nome trocado
     objectPosition: "center top",
   },
   {
@@ -324,7 +324,9 @@ export default function App() {
           className="w-full mt-16 flex flex-col items-center gap-8"
         >
           <a
-            href="/"
+            href="https://maps.app.goo.gl/ZFv2bKcPKfknYEEDA"
+            target="_blank"
+            rel="noopener noreferrer"
             className="flex items-center gap-2 text-[#C9A84C] hover:text-white transition-colors duration-300 text-sm font-medium border-b border-transparent hover:border-white pb-0.5"
           >
             <ArrowLeft size={16} />
