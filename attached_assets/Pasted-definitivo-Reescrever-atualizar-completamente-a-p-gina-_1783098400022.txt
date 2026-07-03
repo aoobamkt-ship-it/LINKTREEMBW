@@ -1,0 +1,183 @@
+definitivo)
+
+Reescrever/atualizar completamente a página de Linktree da MBW com a estrutura de seções abaixo. A página é o link da bio do Instagram da MBW — mobile first, fundo #0A0A0A, paleta dourada #C9A84C, tipografia já usada no site principal.
+
+
+HEADER
+
+
+Logo MBW em PNG → /assets/logo-mbw.png (height: 48px, width: auto, centralizado)
+Sem texto substituto — apenas a logo
+
+
+
+SEÇÃO 1 — Dra. Fernanda Bento (destaque isolado, topo da página)
+
+Card de destaque visual, maior que todos os outros, largura cheia, fundo com borda ou gradiente sutil em verde #617A6A.
+
+Avatar — formato quadrado com cantos levemente arredondados (border-radius: 12px), proporção 1:1
+
+
+object-fit: cover
+object-position: ajustável individualmente (deixar comentário no código: // ajustar object-position após upload da foto real)
+Borda: 2px sólida verde #617A6A
+Caminho da foto: /assets/equipe/fernanda-bento.png
+Fallback enquanto foto não existir: ícone outline de pessoa centralizado, fundo escuro, borda verde
+
+
+Informações:
+
+
+Nome: Dra. Fernanda Bento
+Subtítulo: Fundadora · Método Iceberg
+
+
+Dois botões (empilhados no mobile):
+
+
+Site Pessoal → https://drafernandabento.com.br (nova aba)
+Canal no YouTube → href="#" com comentário // TODO: inserir URL do canal YouTube da Dra. Fernanda
+
+
+Cor dos botões: fundo verde #617A6A, texto branco.
+
+
+SEÇÃO 2 — Nossa Equipe
+
+Botão que expande (accordion) revelando os cards dos profissionais abaixo.
+
+Label do botão: "Nossa Equipe"
+Ícone: outline de pessoas/grupo, dourado #C9A84C
+
+Ao expandir, exibir os 15 profissionais na ordem exata abaixo.
+
+Todos os profissionais redirecionam para o WhatsApp da clínica MBW (não para o WhatsApp individual):
+
+https://wa.me/5514998762080
+
+Sem mensagem pré-escrita nesse botão — o chatbot da clínica cuida do fluxo a partir dali.
+
+Formato de cada card:
+
+
+Avatar quadrado com cantos levemente arredondados (border-radius: 12px), proporção 1:1
+object-fit: cover, object-position ajustável individualmente
+Borda: 2px sólida dourada #C9A84C
+Fallback: ícone outline de pessoa, fundo escuro, borda dourada
+Nome + especialidade
+Botão/ícone de WhatsApp dourado clicável
+
+
+Ordem obrigatória dos profissionais:
+
+OrdemNomeEspecialidadeCaminho da foto1Fernanda BentoFundadora · Método Iceberg/assets/equipe/fernanda-bento.png (já no topo — repetir aqui só se o design pedir)2Beta Pilates (Roberta Venanzoni)Pilates/assets/equipe/beta-pilates.png3Beatriz AzevedoFisioterapia e Reabilitação/assets/equipe/beatriz-azevedo.png4Mariana GuedesPsicóloga / Neuropsicóloga/assets/equipe/mariana-guedes.png5Pedro TosiOrtopedista/assets/equipe/pedro-tosi.png6Maria Cláudia BeleiGeriatra/assets/equipe/maria-claudia-belei.png7LigiaEnfermagem/assets/equipe/ligia.png8Dra. Erika OkadaOtorrinolaringologista/assets/equipe/erika-okada.png9Márcio MagnaniNutricionista · Mediterraneum Nutrition/assets/equipe/marcio-magnani.png10HalinaNutricionista/assets/equipe/halina.png11Rafael MalfaráOsteopata/assets/equipe/rafael-malfara.png12Luiz FelipeDentista Estético/assets/equipe/luiz-felipe.png13Dra. Lorena BravoDentista/assets/equipe/lorena-bravo.png14Sthefania LorenzettiPsicóloga/assets/equipe/sthefania-lorenzetti.png15João Pedro DinizAdvogado MBW/assets/equipe/joao-pedro-diniz.png
+
+
+Atenção: Laura e Dr. Thiago Viana foram removidos da MBW — NÃO incluir.
+Fernanda Bento já aparece em destaque no topo (Seção 1). Na lista da equipe, ela pode ser omitida ou repetida discretamente como primeiro item — decisão de design, mas a Seção 1 já a apresenta com destaque.
+
+
+
+
+SEÇÃO 3 — Locação de Salas
+
+Label: "Locação de Salas"
+Subtítulo: "Conheça nossos espaços e agende uma visita"
+Ícone: chave ou porta outline dourado
+
+Ao clicar: abre WhatsApp do João Weyne com mensagem automática:
+
+https://wa.me/5514996886820?text=Ol%C3%A1%20Jo%C3%A3o%20Weyne%2C%20tudo%20bem%3F%20Tenho%20interesse%20em%20realizar%20uma%20visita%20para%20conhecer%20as%20salas%20dispon%C3%ADveis%20na%20MBW.
+
+Abre em nova aba.
+
+
+SEÇÃO 4 — Avalie a MBW
+
+Label: "Avalie a MBW"
+Subtítulo: "Sua opinião faz a diferença"
+Ícone: estrela outline dourado
+
+Link: https://share.google/XI6XsOocLyk752OKs
+Abre em nova aba.
+
+
+SEÇÃO 5 — Contatos
+
+Dois botões empilhados:
+
+Botão 1 — WhatsApp MBW
+
+
+Label: "WhatsApp MBW"
+Ícone: WhatsApp outline dourado
+Link com mensagem automática:
+
+
+https://wa.me/5514998762080?text=Ol%C3%A1%2C%20tudo%20bem%3F%20Vim%20pelo%20Linktree%21
+
+
+Abre em nova aba
+
+
+Botão 2 — Facebook
+
+
+Label: "Facebook"
+Ícone: Facebook outline dourado
+Link: https://www.facebook.com/profile.php?id=61571126841002
+Abre em nova aba
+
+
+
+SEÇÃO 6 — Nossa Localização
+
+Label: "Nossa Localização"
+Ícone: pin de mapa outline dourado
+Link: https://maps.app.goo.gl/WXvr54oNYjAHDz6
+Abre em nova aba.
+
+
+SEÇÃO 7 — Como Chegar
+
+Botão reservado — estado visual "em breve":
+
+Label: "Como Chegar"
+Subtítulo discreto: "Vídeo em breve"
+Ícone: play outline dourado
+Estado: visível porém não clicável (pointer-events: none, opacidade: 60%, cursor: default)
+
+
+SEÇÃO 8 — Nosso Site
+
+Botão reservado — estado visual "em breve":
+
+Label: "Nosso Site"
+Subtítulo discreto: "Em desenvolvimento"
+Ícone: globo outline dourado
+Estado: visível porém não clicável (pointer-events: none, opacidade: 60%, cursor: default)
+Quando o site for ao ar: ativar o botão e inserir a URL.
+
+
+RODAPÉ
+
+
+Texto pequeno: "Desenvolvido por"
+Logo AOOBA em PNG → /assets/logo-aooba.png (height: 28px, width: auto)
+Dentro de <a href="https://aoobamkt.com.br" target="_blank" rel="noopener noreferrer">
+Hover: opacity 0.75
+
+
+
+REGRAS GERAIS DE IMPLEMENTAÇÃO
+
+
+Mobile first — testar em 390px como base.
+Avatares em formato quadrado com cantos arredondados (border-radius: 12px), proporção 1:1. Não usar círculo.
+object-fit: cover em todas as fotos. Nunca deixar rosto ou parte importante da imagem cortada — o object-position deve ser definido individualmente por profissional após upload das fotos reais. Deixar comentário no código para cada <img>.
+Todos os links de profissionais apontam para o WhatsApp da clínica MBW (wa.me/5514998762080), não para o WhatsApp individual de cada um.
+Todos os links externos abrem em nova aba (target="_blank", rel="noopener noreferrer").
+Sem CTAs de agendamento direto de consulta — a MBW conecta o paciente ao profissional via chatbot.
+Sem a seção MBW Experience — os eventos são por convite, não por inscrição pública.
+Fallback de avatar: enquanto a foto real não estiver no caminho esperado, exibir ícone outline genérico de pessoa (fundo escuro, borda dourada ou verde conforme o caso). Nunca imagem quebrada.
+Consistência visual com o site principal: mesmas fontes, mesma paleta, mesmo padrão de botões.
