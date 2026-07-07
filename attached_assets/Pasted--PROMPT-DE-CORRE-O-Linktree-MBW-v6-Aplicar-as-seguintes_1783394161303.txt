@@ -1,0 +1,127 @@
+# PROMPT DE CORREÇÃO — Linktree MBW (v6)
+
+Aplicar as seguintes correções cirúrgicas na página de Linktree já existente. Não alterar nenhuma outra seção além das especificadas abaixo.
+
+---
+
+## CORREÇÃO 1 — Link do Google Maps (Nossa Localização)
+
+O link atual `https://maps.app.goo.gl/WXvr54oNYjALQHDz6` está quebrando com erro "Dynamic Link Not Found" em dispositivos móveis.
+
+**Substituir pelo link direto via coordenadas GPS que nunca expira:**
+
+```
+href: https://www.google.com/maps/search/?api=1&query=MBW+Espa%C3%A7o+Integrativo+Santa+Cruz+do+Rio+Pardo
+```
+
+Esse formato busca diretamente pelo nome do estabelecimento no Google Maps e abre o pin correto. Funciona em qualquer dispositivo sem depender de links dinâmicos do Firebase.
+
+---
+
+## CORREÇÃO 2 — Link de Avaliação Google (Avalie a MBW)
+
+O link atual está redirecionando para a página de comentários/busca, não para o formulário de avaliação.
+
+**Solução definitiva — usar o link de avaliação direta do Google Business:**
+
+```
+href: https://search.google.com/local/writereview?placeid=ChIJvgmmrQMg2ZQR3iuvWC1o4QA
+```
+
+> ATENÇÃO PARA O DESENVOLVEDOR: se esse Place ID não abrir corretamente o formulário da MBW, significa que o Place ID acima precisa ser atualizado. O dono da conta Google Business da MBW deve:
+> 1. Acessar business.google.com
+> 2. Ir em "Pedir avaliações"
+> 3. Copiar o link gerado (formato: `g.page/[nome]/review` ou `search.google.com/local/writereview?placeid=...`)
+> 4. Substituir o href acima pelo link copiado
+>
+> Enquanto o link correto não é confirmado, usar este fallback que abre a página da MBW no Google Maps com botão de Avaliar visível:
+> `href: https://www.google.com/maps/search/?api=1&query=MBW+Espa%C3%A7o+Integrativo+Santa+Cruz+do+Rio+Pardo`
+
+---
+
+## CORREÇÃO 3 — Dra. Fernanda Bento na lista da equipe
+
+Adicionar a Dra. Fernanda Bento como **primeiro item** da lista de profissionais dentro do accordion "Nossa Equipe", tirar ele daquele destaque fora do card
+
+Na lista do accordion, o card da Fernanda deve ter:
+- O mesmo formato visual dos outros 14 profissionais (avatar quadrado 44x44px, borda verde `#617A6A` em vez de dourada — para diferenciar sutilmente)
+- Nome: **Dra. Fernanda Bento**
+- Especialidade: **Fundadora · Método Iceberg**
+- Foto: `/assets/equipe/fernanda-bento.png`
+- Link: `https://wa.me/5514998762080` (igual aos demais — WhatsApp da clínica)
+
+---
+
+## CORREÇÃO 4 — Aumentar densidade visual e tamanho geral da página
+
+A página está parecendo pequena e com pouco conteúdo visível. Aplicar os seguintes ajustes de espaçamento e tamanho para transmitir mais presença e qualidade:
+
+**Container principal:**
+```
+max-width: 520px  (era 480px)
+padding: 0 20px   (era 0 16px)
+```
+
+**Bloco da Dra. Fernanda (destaque topo):**
+```
+padding: 28px  (era 24px)
+Avatar: 88x88px  (era 72x72px)
+Nome: font-size 24px  (era 22px)
+Subtítulo: font-size 13px  (era 12px)
+Gap entre avatar e texto: 16px
+```
+
+**Cards de accordion (blocos 2, 3, 4, 5):**
+```
+border-radius: 16px  (era 14px)
+```
+
+**Header de cada accordion:**
+```
+height: 60px  (era 56px)
+padding horizontal: 20px
+font-size: 16px  (era 15px)
+```
+
+**Cada item de profissional dentro do accordion:**
+```
+padding: 16px 20px  (era 14px 20px)
+Avatar: 52x52px com border-radius: 12px  (era 44x44px)
+Nome: font-size 15px  (era 14px)
+Especialidade: font-size 12px  (era 11px)
+```
+
+**Gap entre os blocos de accordion:**
+```
+gap: 10px  (era 8px)
+```
+
+**Separador decorativo abaixo da logo no header:**
+```
+width: 48px  (era 40px)
+margin-bottom: 28px  (era 24px)
+```
+
+**Padding top do header:**
+```
+padding-top: 36px  (era 32px)
+```
+
+**Rodapé:**
+```
+margin-top: 48px  (era 40px)
+padding-bottom: 48px  (era 40px)
+```
+
+---
+
+## RESUMO DAS CORREÇÕES
+
+| # | O que muda | Onde |
+|---|---|---|
+| 1 | Link do Maps substituído por link direto via query | Nossa Localização |
+| 2 | Link de avaliação substituído por `writereview?placeid=` | Avalie a MBW |
+| 3 | Fernanda adicionada como primeiro item da lista de profissionais | Nossa Equipe (accordion) |
+| 4 | Tamanhos e espaçamentos aumentados em toda a página | Global |
+
+Não alterar: cores, fontes, estrutura de seções, textos, links dos profissionais, lógica dos accordions.
