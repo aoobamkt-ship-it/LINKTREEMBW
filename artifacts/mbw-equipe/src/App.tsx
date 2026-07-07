@@ -1,162 +1,50 @@
 import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 import {
-  User, MessageCircle, Users, Key, Star,
-  MapPin, Play, Globe, ChevronDown, ExternalLink,
+  User, Users, Globe, MessageCircle, MessageSquare,
+  Key, Share2, MapPin, Navigation, Star, Play,
+  ChevronDown, ExternalLink, Youtube,
 } from "lucide-react";
 
-const MBW_WA = "https://wa.me/5514998762080";
+// ── tokens ──────────────────────────────────────────────────────────
+const GOLD        = "#C9A84C";
+const GREEN       = "#617A6A";
+const TXT         = "#F5F0E8";
+const TXT2        = "rgba(245,240,232,0.55)";
+const CARD        = "#141414";
+const CBORDER     = "rgba(201,168,76,0.15)";
+const MBW_WA      = "https://wa.me/5514998762080";
 
+// ── team ────────────────────────────────────────────────────────────
 const team = [
-  {
-    name: "Beta Pilates (Roberta Venanzoni)",
-    specialty: "Pilates",
-    photo: "/assets/equipe/beta-pilates.png",
-    objectPosition: "center center", // ajustar após upload da foto real
-  },
-  {
-    name: "Beatriz Azevedo",
-    specialty: "Fisioterapia e Reabilitação",
-    photo: "/assets/equipe/beatriz-azevedo.png",
-    objectPosition: "center top", // ajustar após upload da foto real
-  },
-  {
-    name: "Mariana Guedes",
-    specialty: "Psicóloga / Neuropsicóloga",
-    photo: "/assets/equipe/mariana-guedes.png",
-    objectPosition: "center center", // ajustar após upload da foto real
-  },
-  {
-    name: "Pedro Tosi",
-    specialty: "Ortopedista",
-    photo: "/assets/equipe/pedro-tosi.png",
-    objectPosition: "center center", // ajustar após upload da foto real
-  },
-  {
-    name: "Maria Cláudia Belei",
-    specialty: "Geriatra",
-    photo: "/assets/equipe/maria-claudia-belei.png",
-    objectPosition: "center top", // ajustar após upload da foto real
-  },
-  {
-    name: "Ligia",
-    specialty: "Enfermagem",
-    photo: "/assets/equipe/ligia.png",
-    objectPosition: "center top", // ajustar após upload da foto real
-  },
-  {
-    name: "Dra. Erika Okada",
-    specialty: "Otorrinolaringologista",
-    photo: "/assets/equipe/erika-okada.png",
-    objectPosition: "center center", // ajustar após upload da foto real
-  },
-  {
-    name: "Márcio Magnani",
-    specialty: "Nutricionista · Mediterraneum Nutrition",
-    photo: "/assets/equipe/marcio-magnani.png",
-    objectPosition: "center top", // ajustar após upload da foto real
-  },
-  {
-    name: "Halina",
-    specialty: "Nutricionista",
-    photo: "/assets/equipe/halina.png",
-    objectPosition: "center center", // ajustar após upload da foto real
-  },
-  {
-    name: "Rafael Malfarà",
-    specialty: "Osteopata",
-    photo: "/assets/equipe/rafael-malfara.png",
-    objectPosition: "center top", // ajustar após upload da foto real
-  },
-  {
-    name: "Luiz Felipe",
-    specialty: "Dentista Estético",
-    photo: "/assets/equipe/luiz-felipe.png",
-    objectPosition: "80% top", // ajustar após upload da foto real
-  },
-  {
-    name: "Dra. Lorena Bravo",
-    specialty: "Dentista",
-    photo: "/assets/equipe/lorena-bravo.png",
-    objectPosition: "center top", // ajustar após upload da foto real
-  },
-  {
-    name: "Sthefania Lorenzetti",
-    specialty: "Psicóloga",
-    photo: "/assets/equipe/sthefania-lorenzetti.png",
-    objectPosition: "center top", // ajustar após upload da foto real
-  },
-  {
-    name: "João Pedro Diniz",
-    specialty: "Advogado MBW",
-    photo: "/assets/equipe/joao-pedro-diniz.png",
-    objectPosition: "center top", // ajustar após upload da foto real
-  },
+  { name: "Beta Pilates (Roberta Venanzoni)", specialty: "Pilates",                          photo: "/assets/equipe/beta-pilates.png",       pos: "center center" },
+  { name: "Beatriz Azevedo",                  specialty: "Fisioterapia e Reabilitação",       photo: "/assets/equipe/beatriz-azevedo.png",    pos: "center top"    },
+  { name: "Mariana Guedes",                   specialty: "Psicologia · Neuropsicologia",      photo: "/assets/equipe/mariana-guedes.png",     pos: "center center" },
+  { name: "Pedro Tosi",                       specialty: "Ortopedia",                         photo: "/assets/equipe/pedro-tosi.png",         pos: "center center" },
+  { name: "Maria Cláudia Belei",              specialty: "Geriatria",                         photo: "/assets/equipe/maria-claudia-belei.png",pos: "center top"    },
+  { name: "Ligia",                            specialty: "Enfermagem",                        photo: "/assets/equipe/ligia.png",              pos: "center top"    },
+  { name: "Dra. Erika Okada",                 specialty: "Otorrinolaringologia",              photo: "/assets/equipe/erika-okada.png",        pos: "center center" },
+  { name: "Márcio Magnani",                   specialty: "Nutrição · Mediterraneum Nutrition",photo: "/assets/equipe/marcio-magnani.png",     pos: "center top"    },
+  { name: "Halina",                           specialty: "Nutrição",                          photo: "/assets/equipe/halina.png",             pos: "center center" },
+  { name: "Rafael Malfará",                   specialty: "Osteopatia",                        photo: "/assets/equipe/rafael-malfara.png",     pos: "center top"    },
+  { name: "Luiz Felipe",                      specialty: "Odontologia Estética",              photo: "/assets/equipe/luiz-felipe.png",        pos: "80% top"       },
+  { name: "Dra. Lorena Bravo",                specialty: "Odontologia",                       photo: "/assets/equipe/lorena-bravo.png",       pos: "center top"    },
+  { name: "Sthefania Lorenzetti",             specialty: "Psicologia",                        photo: "/assets/equipe/sthefania-lorenzetti.png",pos: "center top"   },
+  { name: "João Pedro Diniz",                 specialty: "Advogado MBW",                      photo: "/assets/equipe/joao-pedro-diniz.png",   pos: "center top"    },
 ];
 
-function SquareAvatar({
-  photo,
-  name,
-  objectPosition,
-  size = "md",
-  borderColor = "#C9A84C",
-}: {
-  photo: string | null;
-  name: string;
-  objectPosition: string;
-  size?: "lg" | "md";
-  borderColor?: string;
-}) {
-  const [err, setErr] = useState(false);
-  const dim = size === "lg" ? "96px" : "56px";
-  const iconSize = size === "lg" ? 36 : 22;
-  const showFallback = !photo || err;
-
-  return (
-    <div
-      style={{
-        width: dim,
-        height: dim,
-        minWidth: dim,
-        borderRadius: "12px",
-        border: `2px solid ${borderColor}`,
-        background: showFallback ? `${borderColor}1A` : "#111",
-        color: borderColor,
-        overflow: "hidden",
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "center",
-        aspectRatio: "1/1",
-      }}
-    >
-      {showFallback ? (
-        <User size={iconSize} strokeWidth={1.5} />
-      ) : (
-        <img
-          src={photo}
-          alt={name}
-          onError={() => setErr(true)}
-          style={{
-            width: "100%",
-            height: "100%",
-            objectFit: "cover",
-            objectPosition,
-          }}
-        />
-      )}
-    </div>
-  );
-}
-
-function WhatsAppIcon({ size = 18 }: { size?: number }) {
+// ── inline brand icons ───────────────────────────────────────────────
+function IcoInstagram({ size = 20 }: { size?: number }) {
   return (
     <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+      <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+      <circle cx="12" cy="12" r="4" />
+      <circle cx="17.5" cy="6.5" r="0.5" fill="currentColor" stroke="none" />
     </svg>
   );
 }
 
-function FacebookIcon({ size = 18 }: { size?: number }) {
+function IcoFacebook({ size = 20 }: { size?: number }) {
   return (
     <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
       <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
@@ -164,326 +52,389 @@ function FacebookIcon({ size = 18 }: { size?: number }) {
   );
 }
 
-function ActionTile({
-  icon,
-  label,
-  subtitle,
-  href,
-  disabled = false,
-  onClick,
-  rightEl,
-  isOpen,
+// ── avatar component ─────────────────────────────────────────────────
+function Avatar({
+  photo, name, pos, size, borderColor = GOLD,
 }: {
-  icon: React.ReactNode;
-  label: string;
-  subtitle?: string;
-  href?: string;
-  disabled?: boolean;
-  onClick?: () => void;
-  rightEl?: React.ReactNode;
-  isOpen?: boolean;
+  photo: string; name: string; pos: string; size: number; borderColor?: string;
 }) {
-  const inner = (
-    <div
-      className="w-full flex items-center gap-4 bg-[#111] border border-[#222] rounded-2xl px-5 py-4 transition-colors duration-300"
-      style={disabled ? { opacity: 0.55, pointerEvents: "none", cursor: "default" } : {}}
-    >
-      <div
-        className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0"
-        style={{ background: "rgba(201,168,76,0.10)", color: "#C9A84C" }}
-      >
-        {icon}
-      </div>
-      <div className="flex-1 min-w-0">
-        <p className="font-serif text-[15px] font-medium text-white leading-tight">{label}</p>
-        {subtitle && (
-          <p className="font-sans text-xs mt-0.5" style={{ color: "#888" }}>{subtitle}</p>
-        )}
-      </div>
-      {rightEl ?? (
-        <ChevronDown
-          size={16}
-          style={{ color: "rgba(201,168,76,0.5)", flexShrink: 0 }}
-          className={`transition-transform duration-300 ${isOpen ? "rotate-0" : "-rotate-90"}`}
+  const [err, setErr] = useState(false);
+  const br = size >= 72 ? "12px" : "10px";
+  return (
+    <div style={{
+      width: size, height: size, minWidth: size, borderRadius: br,
+      border: `${size >= 72 ? 2 : 1.5}px solid ${err ? borderColor + "80" : borderColor}`,
+      background: err ? `${borderColor}15` : "#111",
+      color: borderColor, overflow: "hidden",
+      display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0,
+    }}>
+      {err ? (
+        <User size={size * 0.4} strokeWidth={1.5} />
+      ) : (
+        <img
+          src={photo}
+          alt={name}
+          onError={() => setErr(true)}
+          style={{
+            width: "100%", height: "100%",
+            objectFit: "cover",
+            objectPosition: pos, // ajustar individualmente após upload da foto real
+          }}
         />
       )}
     </div>
   );
+}
 
-  if (disabled) return inner;
-
-  if (onClick) {
-    return (
-      <motion.button
-        whileHover={{ scale: 1.01 }}
-        whileTap={{ scale: 0.98 }}
-        onClick={onClick}
-        className="w-full text-left"
-      >
-        {inner}
-      </motion.button>
-    );
-  }
-
+// ── accordion block ──────────────────────────────────────────────────
+function AccordionBlock({
+  icon, label, open, onToggle, children,
+}: {
+  icon: React.ReactNode; label: string;
+  open: boolean; onToggle: () => void;
+  children: React.ReactNode;
+}) {
   return (
-    <motion.a
-      href={href}
-      target="_blank"
-      rel="noopener noreferrer"
-      whileHover={{ scale: 1.01 }}
-      whileTap={{ scale: 0.98 }}
-      className="block w-full"
-    >
-      {inner}
-    </motion.a>
+    <div style={{
+      background: CARD, border: `1px solid ${CBORDER}`,
+      borderRadius: 14, overflow: "hidden",
+    }}>
+      <button
+        onClick={onToggle}
+        style={{
+          width: "100%", height: 56, display: "flex", alignItems: "center",
+          gap: 12, padding: "0 20px", background: "transparent", border: "none",
+          cursor: "pointer", color: TXT,
+          transition: "background 200ms ease",
+        }}
+        onMouseEnter={e => (e.currentTarget.style.background = "rgba(201,168,76,0.05)")}
+        onMouseLeave={e => (e.currentTarget.style.background = "transparent")}
+      >
+        <span style={{ color: GOLD, display: "flex", flexShrink: 0 }}>{icon}</span>
+        <span style={{ flex: 1, textAlign: "left", fontFamily: "Inter", fontSize: 15, fontWeight: 500, color: TXT }}>
+          {label}
+        </span>
+        <ChevronDown
+          size={18}
+          style={{
+            color: GOLD, flexShrink: 0,
+            transform: open ? "rotate(180deg)" : "rotate(0deg)",
+            transition: "transform 250ms ease",
+          }}
+        />
+      </button>
+
+      <AnimatePresence initial={false}>
+        {open && (
+          <motion.div
+            key="body"
+            initial={{ height: 0, opacity: 0 }}
+            animate={{ height: "auto", opacity: 1 }}
+            exit={{ height: 0, opacity: 0 }}
+            transition={{ duration: 0.3, ease: "easeInOut" }}
+            style={{ overflow: "hidden" }}
+          >
+            {children}
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
   );
 }
 
-export default function App() {
-  const [teamOpen, setTeamOpen] = useState(false);
-  const [mbwLogoErr, setMbwLogoErr] = useState(false);
+// ── link row (used inside accordions) ───────────────────────────────
+function LinkRow({
+  icon, label, sub, href, disabled = false, last = false,
+}: {
+  icon: React.ReactNode; label: string; sub?: string;
+  href?: string; disabled?: boolean; last?: boolean;
+}) {
+  const inner = (
+    <div
+      style={{
+        display: "flex", alignItems: "center", gap: 14,
+        padding: "14px 20px",
+        borderBottom: last ? "none" : "1px solid rgba(255,255,255,0.04)",
+        background: "transparent",
+        opacity: disabled ? 0.45 : 1,
+        cursor: disabled ? "default" : "pointer",
+        transition: "background 200ms ease",
+        minHeight: 48,
+        pointerEvents: disabled ? "none" : "auto",
+      }}
+      onMouseEnter={e => { if (!disabled) (e.currentTarget as HTMLElement).style.background = "rgba(201,168,76,0.04)"; }}
+      onMouseLeave={e => { (e.currentTarget as HTMLElement).style.background = "transparent"; }}
+    >
+      <span style={{ color: disabled ? `${GOLD}66` : GOLD, display: "flex", flexShrink: 0 }}>{icon}</span>
+      <div style={{ flex: 1, minWidth: 0 }}>
+        <p style={{ fontFamily: "Inter", fontSize: 14, fontWeight: 500, color: disabled ? `${TXT}66` : TXT, margin: 0 }}>{label}</p>
+        {sub && <p style={{ fontFamily: "Inter", fontSize: 11, color: disabled ? "rgba(245,240,232,0.3)" : TXT2, margin: "2px 0 0" }}>{sub}</p>}
+      </div>
+      {disabled ? (
+        <span style={{
+          fontSize: 10, fontFamily: "Inter", color: GOLD,
+          background: "rgba(201,168,76,0.1)", border: "1px solid rgba(201,168,76,0.25)",
+          borderRadius: 99, padding: "2px 8px", flexShrink: 0,
+        }}>Em breve</span>
+      ) : href ? (
+        <ExternalLink size={14} style={{ color: `${GOLD}80`, flexShrink: 0 }} />
+      ) : null}
+    </div>
+  );
+
+  if (disabled || !href) return inner;
 
   return (
-    <div
-      className="min-h-[100dvh] w-full flex justify-center"
-      style={{ background: "#0A0A0A", color: "#fff" }}
-    >
-      <div className="w-full max-w-[480px] px-5 pt-10 pb-16 flex flex-col gap-4">
+    <a href={href} target="_blank" rel="noopener noreferrer" style={{ display: "block", textDecoration: "none" }}>
+      {inner}
+    </a>
+  );
+}
 
-        {/* HEADER — Logo MBW */}
-        <motion.div
-          initial={{ opacity: 0, y: -16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-          className="flex justify-center mb-4"
-        >
-          {mbwLogoErr ? (
-            <span className="font-serif text-3xl font-bold tracking-widest" style={{ color: "#C9A84C" }}>MBW</span>
+// ── main ─────────────────────────────────────────────────────────────
+export default function App() {
+  const [logoErr, setLogoErr] = useState(false);
+  const [open, setOpen] = useState<string | null>(null);
+  const toggle = (id: string) => setOpen(prev => prev === id ? null : id);
+
+  return (
+    <div style={{ minHeight: "100dvh", background: "#0A0A0A", display: "flex", justifyContent: "center" }}>
+      <div style={{ width: "100%", maxWidth: 480, margin: "0 auto", padding: "0 16px 48px" }}>
+
+        {/* HEADER */}
+        <div style={{ paddingTop: 32, paddingBottom: 24, display: "flex", flexDirection: "column", alignItems: "center", gap: 16 }}>
+          {logoErr ? (
+            <span style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: 32, fontWeight: 600, color: GOLD, letterSpacing: "0.1em" }}>
+              MBW
+            </span>
           ) : (
             <img
               src="/assets/logo-mbw.png"
               alt="MBW"
-              onError={() => setMbwLogoErr(true)}
-              style={{ height: "48px", width: "auto" }}
+              onError={() => setLogoErr(true)}
+              style={{ height: 44, width: "auto" }}
             />
           )}
-        </motion.div>
+          <div style={{ width: 40, height: 1, background: "rgba(201,168,76,0.25)" }} />
+        </div>
 
-        {/* SEÇÃO 1 — Dra. Fernanda Bento */}
-        <motion.div
-          initial={{ opacity: 0, scale: 0.96 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.5, delay: 0.1 }}
-          className="w-full rounded-2xl p-5 flex flex-col items-center text-center relative overflow-hidden group"
-          style={{
-            background: "#0f1510",
-            border: "1px solid rgba(97,122,106,0.45)",
-          }}
-        >
-          <div
-            className="absolute inset-0 opacity-30 pointer-events-none"
-            style={{ background: "radial-gradient(ellipse at 50% 0%, rgba(97,122,106,0.25) 0%, transparent 70%)" }}
-          />
-
-          <div className="relative z-10 flex flex-col items-center gap-4 w-full">
-            <SquareAvatar
+        {/* BLOCO 1 — Dra. Fernanda Bento */}
+        <div style={{
+          background: "linear-gradient(145deg, #1a2420 0%, #0f1a16 100%)",
+          border: "1px solid rgba(97,122,106,0.4)",
+          borderRadius: 16, padding: 24, marginBottom: 8,
+        }}>
+          <div style={{ display: "flex", alignItems: "center", gap: 16, marginBottom: 16 }}>
+            <Avatar
               photo="/assets/equipe/fernanda-bento.png"
               name="Dra. Fernanda Bento"
-              objectPosition="center top" // ajustar após upload da foto real
-              size="lg"
-              borderColor="#617A6A"
+              pos="center top" // ajustar após upload da foto real
+              size={72}
+              borderColor={GREEN}
             />
-
             <div>
-              <h2 className="font-serif text-xl font-semibold text-white">Dra. Fernanda Bento</h2>
-              <p className="font-sans text-sm mt-1" style={{ color: "#888" }}>Fundadora · Método Iceberg</p>
-            </div>
-
-            <div className="flex flex-col gap-2 w-full">
-              <motion.a
-                href="https://drafernandabento.com.br"
-                target="_blank"
-                rel="noopener noreferrer"
-                whileHover={{ scale: 1.02 }}
-                whileTap={{ scale: 0.97 }}
-                className="w-full flex items-center justify-center gap-2 py-3 rounded-xl font-sans text-sm font-medium text-white"
-                style={{ background: "#617A6A" }}
-              >
-                <Globe size={16} />
-                <span>Site Pessoal</span>
-              </motion.a>
-
-              <motion.a
-                href="#" // TODO: inserir URL do canal YouTube da Dra. Fernanda
-                target="_blank"
-                rel="noopener noreferrer"
-                whileHover={{ scale: 1.02 }}
-                whileTap={{ scale: 0.97 }}
-                className="w-full flex items-center justify-center gap-2 py-3 rounded-xl font-sans text-sm font-medium text-white"
-                style={{ background: "#617A6A" }}
-              >
-                <Play size={16} />
-                <span>Canal no YouTube</span>
-              </motion.a>
+              <h1 style={{
+                fontFamily: "'Cormorant Garamond', serif",
+                fontSize: 22, fontWeight: 500, color: TXT, margin: 0, lineHeight: 1.2,
+              }}>
+                Dra. Fernanda Bento
+              </h1>
+              <p style={{
+                fontFamily: "Inter", fontSize: 11, letterSpacing: "0.08em",
+                color: "rgba(97,122,106,0.9)", textTransform: "uppercase",
+                margin: "6px 0 0",
+              }}>
+                Fundadora · Método Iceberg
+              </p>
             </div>
           </div>
-        </motion.div>
 
-        {/* SEÇÃO 2 — Nossa Equipe (accordion) */}
-        <motion.div
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.15 }}
-        >
-          <ActionTile
+          <div style={{ height: 1, background: "rgba(97,122,106,0.2)", margin: "0 0 16px" }} />
+
+          <div style={{ display: "flex", gap: 8 }}>
+            <a
+              href="https://drafernandabento.com.br"
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{
+                flex: 1, display: "flex", alignItems: "center", justifyContent: "center",
+                gap: 7, height: 44, borderRadius: 8,
+                background: GREEN, color: "#fff",
+                fontFamily: "Inter", fontSize: 13, fontWeight: 500,
+                textDecoration: "none", transition: "all 200ms ease",
+              }}
+              onMouseEnter={e => { (e.currentTarget as HTMLElement).style.opacity = "0.85"; (e.currentTarget as HTMLElement).style.transform = "translateY(-1px)"; }}
+              onMouseLeave={e => { (e.currentTarget as HTMLElement).style.opacity = "1"; (e.currentTarget as HTMLElement).style.transform = "none"; }}
+            >
+              <Globe size={16} />
+              Site Pessoal
+            </a>
+
+            <a
+              href="#" // TODO: inserir URL do canal YouTube da Dra. Fernanda
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{
+                flex: 1, display: "flex", alignItems: "center", justifyContent: "center",
+                gap: 7, height: 44, borderRadius: 8,
+                background: "transparent", border: `1px solid ${GREEN}`,
+                color: GREEN, fontFamily: "Inter", fontSize: 13, fontWeight: 500,
+                textDecoration: "none", transition: "all 200ms ease",
+              }}
+              onMouseEnter={e => { (e.currentTarget as HTMLElement).style.opacity = "0.85"; (e.currentTarget as HTMLElement).style.transform = "translateY(-1px)"; }}
+              onMouseLeave={e => { (e.currentTarget as HTMLElement).style.opacity = "1"; (e.currentTarget as HTMLElement).style.transform = "none"; }}
+            >
+              <Youtube size={16} />
+              YouTube
+            </a>
+          </div>
+        </div>
+
+        {/* GAP wrapper for accordion blocks */}
+        <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+
+          {/* BLOCO 2 — Nossa Equipe */}
+          <AccordionBlock
             icon={<Users size={20} strokeWidth={1.75} />}
             label="Nossa Equipe"
-            onClick={() => setTeamOpen((v) => !v)}
-            isOpen={teamOpen}
-          />
-
-          <AnimatePresence initial={false}>
-            {teamOpen && (
-              <motion.div
-                key="team-list"
-                initial={{ height: 0, opacity: 0 }}
-                animate={{ height: "auto", opacity: 1 }}
-                exit={{ height: 0, opacity: 0 }}
-                transition={{ duration: 0.35, ease: "easeInOut" }}
-                style={{ overflow: "hidden" }}
+            open={open === "equipe"}
+            onToggle={() => toggle("equipe")}
+          >
+            {team.map((pro, i) => (
+              <a
+                key={i}
+                href={MBW_WA}
+                target="_blank"
+                rel="noopener noreferrer"
+                style={{ display: "block", textDecoration: "none" }}
               >
-                <div className="flex flex-col gap-2 pt-2">
-                  {team.map((pro, i) => (
-                    <motion.a
-                      key={i}
-                      href={MBW_WA}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      initial={{ opacity: 0, x: -8 }}
-                      animate={{ opacity: 1, x: 0 }}
-                      transition={{ delay: i * 0.03 }}
-                      whileHover={{ scale: 1.01, borderColor: "rgba(201,168,76,0.4)" }}
-                      whileTap={{ scale: 0.98 }}
-                      className="flex items-center gap-3 rounded-xl px-4 py-3 transition-colors duration-200"
-                      style={{ background: "#111", border: "1px solid #1e1e1e" }}
-                    >
-                      <SquareAvatar
-                        photo={pro.photo}
-                        name={pro.name}
-                        objectPosition={pro.objectPosition}
-                        size="md"
-                        borderColor="#C9A84C"
-                      />
-                      <div className="flex-1 min-w-0">
-                        <p className="font-serif text-[14px] font-medium text-white truncate">{pro.name}</p>
-                        <p className="font-sans text-[11px] mt-0.5 truncate" style={{ color: "#888" }}>{pro.specialty}</p>
-                      </div>
-                      <div
-                        className="w-8 h-8 rounded-full flex items-center justify-center shrink-0"
-                        style={{ background: "rgba(201,168,76,0.1)", color: "#C9A84C" }}
-                      >
-                        <WhatsAppIcon size={15} />
-                      </div>
-                    </motion.a>
-                  ))}
+                <div
+                  style={{
+                    display: "flex", alignItems: "center", gap: 12,
+                    padding: "14px 20px",
+                    borderBottom: i < team.length - 1 ? "1px solid rgba(255,255,255,0.04)" : "none",
+                    cursor: "pointer", transition: "background 200ms ease", minHeight: 48,
+                  }}
+                  onMouseEnter={e => { (e.currentTarget as HTMLElement).style.background = "rgba(201,168,76,0.04)"; }}
+                  onMouseLeave={e => { (e.currentTarget as HTMLElement).style.background = "transparent"; }}
+                >
+                  <Avatar
+                    photo={pro.photo}
+                    name={pro.name}
+                    pos={pro.pos}
+                    size={44}
+                    borderColor={`${GOLD}80`}
+                  />
+                  <div style={{ flex: 1, minWidth: 0 }}>
+                    <p style={{ fontFamily: "Inter", fontSize: 14, fontWeight: 500, color: TXT, margin: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+                      {pro.name}
+                    </p>
+                    <p style={{ fontFamily: "Inter", fontSize: 11, color: TXT2, margin: "2px 0 0", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+                      {pro.specialty}
+                    </p>
+                  </div>
+                  <MessageCircle size={18} style={{ color: GOLD, flexShrink: 0 }} strokeWidth={1.75} />
                 </div>
-              </motion.div>
-            )}
-          </AnimatePresence>
-        </motion.div>
+              </a>
+            ))}
+          </AccordionBlock>
 
-        {/* SEÇÃO 3 — Locação de Salas */}
-        <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.18 }}>
-          <ActionTile
-            icon={<Key size={20} strokeWidth={1.75} />}
-            label="Locação de Salas"
-            subtitle="Conheça nossos espaços e agende uma visita"
-            href="https://wa.me/5514996886820?text=Ol%C3%A1%20Jo%C3%A3o%20Weyne%2C%20tudo%20bem%3F%20Tenho%20interesse%20em%20realizar%20uma%20visita%20para%20conhecer%20as%20salas%20dispon%C3%ADveis%20na%20MBW."
-            rightEl={<ExternalLink size={14} style={{ color: "rgba(201,168,76,0.5)", flexShrink: 0 }} />}
-          />
-        </motion.div>
+          {/* BLOCO 3 — Fale Conosco */}
+          <AccordionBlock
+            icon={<MessageSquare size={20} strokeWidth={1.75} />}
+            label="Fale Conosco"
+            open={open === "contato"}
+            onToggle={() => toggle("contato")}
+          >
+            <LinkRow
+              icon={<MessageCircle size={20} strokeWidth={1.75} />}
+              label="WhatsApp MBW"
+              sub="Atendimento geral"
+              href={`${MBW_WA}?text=Ol%C3%A1%2C%20tudo%20bem%3F%20Vim%20pelo%20Linktree%21`}
+            />
+            <LinkRow
+              icon={<Key size={20} strokeWidth={1.75} />}
+              label="Locação de Salas"
+              sub="Conheça nossos espaços"
+              href="https://wa.me/5514996886820?text=Ol%C3%A1%20Jo%C3%A3o%20Weyne%2C%20tudo%20bem%3F%20Tenho%20interesse%20em%20realizar%20uma%20visita%20para%20conhecer%20as%20salas%20dispon%C3%ADveis%20na%20MBW."
+              last
+            />
+          </AccordionBlock>
 
-        {/* SEÇÃO 4 — Avalie a MBW */}
-        <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.21 }}>
-          <ActionTile
-            icon={<Star size={20} strokeWidth={1.75} />}
-            label="Avalie a MBW"
-            subtitle="Sua opinião faz a diferença"
-            href="https://share.google/XI6XsOocLyk752OKs"
-            rightEl={<ExternalLink size={14} style={{ color: "rgba(201,168,76,0.5)", flexShrink: 0 }} />}
-          />
-        </motion.div>
+          {/* BLOCO 4 — Redes Sociais */}
+          <AccordionBlock
+            icon={<Share2 size={20} strokeWidth={1.75} />}
+            label="Redes Sociais"
+            open={open === "social"}
+            onToggle={() => toggle("social")}
+          >
+            <LinkRow
+              icon={<IcoInstagram size={20} />}
+              label="Instagram"
+              sub="@mbwespacointegrativo"
+              href="https://www.instagram.com/mbwespacointegrativo"
+            />
+            <LinkRow
+              icon={<IcoFacebook size={20} />}
+              label="Facebook"
+              sub="MBW Espaço Integrativo"
+              href="https://www.facebook.com/profile.php?id=61571126841002"
+              last
+            />
+          </AccordionBlock>
 
-        {/* SEÇÃO 5 — Contatos */}
-        <motion.div
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.24 }}
-          className="flex flex-col gap-2"
-        >
-          <ActionTile
-            icon={<WhatsAppIcon size={20} />}
-            label="WhatsApp MBW"
-            href={`${MBW_WA}?text=Ol%C3%A1%2C%20tudo%20bem%3F%20Vim%20pelo%20Linktree%21`}
-            rightEl={<ExternalLink size={14} style={{ color: "rgba(201,168,76,0.5)", flexShrink: 0 }} />}
-          />
-          <ActionTile
-            icon={<FacebookIcon size={20} />}
-            label="Facebook"
-            href="https://www.facebook.com/profile.php?id=61571126841002"
-            rightEl={<ExternalLink size={14} style={{ color: "rgba(201,168,76,0.5)", flexShrink: 0 }} />}
-          />
-        </motion.div>
-
-        {/* SEÇÃO 6 — Nossa Localização */}
-        <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.27 }}>
-          <ActionTile
+          {/* BLOCO 5 — Localização e Acesso */}
+          <AccordionBlock
             icon={<MapPin size={20} strokeWidth={1.75} />}
-            label="Nossa Localização"
-            href="https://maps.app.goo.gl/WXvr54oNYjAHDz6"
-            rightEl={<ExternalLink size={14} style={{ color: "rgba(201,168,76,0.5)", flexShrink: 0 }} />}
-          />
-        </motion.div>
+            label="Localização e Acesso"
+            open={open === "local"}
+            onToggle={() => toggle("local")}
+          >
+            <LinkRow
+              icon={<Navigation size={20} strokeWidth={1.75} />}
+              label="Nossa Localização"
+              sub="R. Genésio Gazola, 691 · Chácara Peixe"
+              href="https://maps.app.goo.gl/WXvr54oNYjAHDz6"
+            />
+            <LinkRow
+              icon={<Star size={20} strokeWidth={1.75} />}
+              label="Avalie a MBW"
+              sub="Sua opinião faz a diferença"
+              href="https://share.google/XI6XsOocLyk752OKs"
+            />
+            <LinkRow
+              icon={<Play size={20} strokeWidth={1.75} />}
+              label="Como Chegar"
+              sub="Vídeo em breve"
+              disabled
+            />
+            <LinkRow
+              icon={<Globe size={20} strokeWidth={1.75} />}
+              label="Nosso Site"
+              sub="Em desenvolvimento"
+              disabled
+              last
+            />
+          </AccordionBlock>
 
-        {/* SEÇÃO 7 — Como Chegar (em breve) */}
-        <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.30 }}>
-          <ActionTile
-            icon={<Play size={20} strokeWidth={1.75} />}
-            label="Como Chegar"
-            subtitle="Vídeo em breve"
-            disabled
-          />
-        </motion.div>
+        </div>
 
-        {/* SEÇÃO 8 — Nosso Site (em breve) */}
-        <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.33 }}>
-          <ActionTile
-            icon={<Globe size={20} strokeWidth={1.75} />}
-            label="Nosso Site"
-            subtitle="Em desenvolvimento"
-            disabled
-          />
-        </motion.div>
-
-        {/* RODAPÉ */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.6 }}
-          className="flex items-center justify-center gap-2 mt-8"
-        >
-          <span className="font-sans text-[11px] tracking-wider uppercase" style={{ color: "rgba(201,168,76,0.35)" }}>
+        {/* FOOTER */}
+        <div style={{ marginTop: 40, textAlign: "center", display: "flex", flexDirection: "column", alignItems: "center", gap: 6 }}>
+          <p style={{ fontFamily: "Inter", fontSize: 11, color: "rgba(245,240,232,0.3)", letterSpacing: "0.05em", margin: 0 }}>
             Desenvolvido por
-          </span>
+          </p>
           <a
             href="https://aoobamkt.com.br"
             target="_blank"
             rel="noopener noreferrer"
-            className="transition-opacity duration-300 hover:opacity-75"
+            style={{ display: "inline-block", transition: "opacity 200ms ease" }}
+            onMouseEnter={e => { (e.currentTarget as HTMLElement).style.opacity = "0.7"; }}
+            onMouseLeave={e => { (e.currentTarget as HTMLElement).style.opacity = "1"; }}
           >
-            <img src="/assets/logo-aooba.png" alt="AOOBA Mkt" style={{ height: "28px", width: "auto" }} />
+            <img src="/assets/logo-aooba.png" alt="AOOBA Mkt" style={{ height: 24, width: "auto", display: "block" }} />
           </a>
-        </motion.div>
+        </div>
 
       </div>
     </div>

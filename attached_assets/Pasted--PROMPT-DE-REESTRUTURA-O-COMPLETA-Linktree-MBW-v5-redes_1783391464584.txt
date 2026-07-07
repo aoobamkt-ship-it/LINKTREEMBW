@@ -1,0 +1,396 @@
+# PROMPT DE REESTRUTURAÇÃO COMPLETA — Linktree MBW (v5 · redesign premium)
+
+Reescrever completamente a página de Linktree da MBW do zero, mantendo as rotas e assets já existentes no projeto. Essa é uma reestruturação visual e estrutural total — o resultado deve parecer um produto digital premium de clínica de alto padrão, não um template genérico de link-in-bio.
+
+---
+
+## IDENTIDADE VISUAL OBRIGATÓRIA
+
+```
+Fundo geral:         #0A0A0A
+Dourado principal:   #C9A84C
+Dourado suave:       #D4BC7A
+Verde Fernanda:      #617A6A
+Verde escuro:        #3F4F47
+Superfície card:     #141414
+Borda card:          rgba(201, 168, 76, 0.15)
+Texto primário:      #F5F0E8
+Texto secundário:    rgba(245, 240, 232, 0.55)
+
+Fonte títulos:       Cormorant Garamond (já importada no projeto)
+Fonte corpo:         Inter (já importada no projeto)
+```
+
+---
+
+## PRINCÍPIOS DE DESIGN — SEGUIR OBRIGATORIAMENTE
+
+1. **Mobile-first absoluto** — testar base em 390px. Nenhum elemento deve causar scroll horizontal.
+2. **Avatares quadrados** com `border-radius: 12px`, proporção 1:1, `object-fit: cover`. Nunca circular.
+3. **Sem emojis como ícones** — usar apenas ícones SVG outline do Lucide React (já disponível no projeto).
+4. **Touch targets mínimos de 48px de altura** em todos os botões e cards clicáveis.
+5. **Animações sutis**: hover com `transform: translateY(-2px)` e `transition: all 200ms ease`, nada além disso.
+6. **Sem cara de template**: evitar shadows genéricas, borders uniformes em todo lugar, e espaçamentos iguais para tudo. Usar hierarquia visual real.
+7. **Aparência humana e editorial**: a página deve transmitir sofisticação e confiança, não "site gerado por IA".
+
+---
+
+## ESTRUTURA DA PÁGINA
+
+### HEADER
+
+```
+Logo MBW: /assets/logo-mbw.png
+Tamanho: height 44px, width auto
+Posição: centralizado, padding-top: 32px, padding-bottom: 24px
+Sem border, sem background extra
+```
+
+Abaixo da logo, um separador decorativo fino (1px, cor: rgba(201,168,76,0.25), largura 40px, centralizado).
+
+---
+
+## BLOCO 1 — DRA. FERNANDA BENTO (destaque único)
+
+Esse bloco não é um botão — é um card editorial completo, diferente de tudo abaixo dele.
+
+```
+Background: linear-gradient(145deg, #1a2420 0%, #0f1a16 100%)
+Border: 1px solid rgba(97, 122, 106, 0.4)
+Border-radius: 16px
+Padding: 24px
+Margin-bottom: 12px
+```
+
+**Estrutura interna:**
+
+```
+[Avatar quadrado 72x72px, border-radius: 12px, border: 2px solid #617A6A]
+  /assets/equipe/fernanda-bento.png
+  object-fit: cover
+  object-position: center top  /* ajustar após upload da foto real */
+  Fallback: ícone SVG de pessoa outline, cor #617A6A
+
+[Nome]  Dra. Fernanda Bento
+  font: Cormorant Garamond, 22px, font-weight: 500, color: #F5F0E8
+
+[Subtítulo]  Fundadora · Método Iceberg
+  font: Inter, 12px, letter-spacing: 0.08em, color: rgba(97,122,106,0.9), uppercase
+
+[Separador interno]  1px solid rgba(97,122,106,0.2), margin: 16px 0
+
+[Dois botões lado a lado no mobile]
+
+Botão 1 — Site Pessoal
+  href: https://drafernandabento.com.br
+  target: _blank
+  Ícone Lucide: Globe (outline, 16px)
+  Texto: Site Pessoal
+  Estilo: background #617A6A, cor texto #fff, border-radius 8px,
+          height 44px, flex: 1, font Inter 13px
+
+Botão 2 — Canal no YouTube
+  href: # (TODO: inserir URL do canal YouTube da Dra. Fernanda)
+  target: _blank
+  Ícone Lucide: Youtube (outline, 16px)
+  Texto: YouTube
+  Estilo: background transparent, border 1px solid #617A6A,
+          cor texto #617A6A, border-radius 8px,
+          height 44px, flex: 1, font Inter 13px
+```
+
+Hover em ambos os botões: `opacity: 0.85`, `transform: translateY(-1px)`.
+
+---
+
+## BLOCO 2 — NOSSA EQUIPE (accordion)
+
+```
+Card container:
+  background: #141414
+  border: 1px solid rgba(201,168,76,0.15)
+  border-radius: 14px
+  overflow: hidden
+```
+
+**Header do accordion (sempre visível):**
+```
+  Ícone Lucide: Users (outline, 20px, cor #C9A84C)
+  Texto: Nossa Equipe
+    font: Inter 15px, font-weight: 500, color: #F5F0E8
+  Seta: ChevronDown (Lucide, 18px, cor #C9A84C) — rotaciona 180° ao abrir
+  Height: 56px, padding horizontal: 20px
+  Cursor: pointer
+  Hover: background rgba(201,168,76,0.05)
+```
+
+**Corpo do accordion (expande ao clicar):**
+
+Ao expandir, mostrar os 15 profissionais em lista vertical com divider sutil entre cada um.
+
+**Cada item da lista de profissionais:**
+```
+  Layout: flex row, align-items center, gap: 12px
+  Padding: 14px 20px
+  Divider: 1px solid rgba(255,255,255,0.04) (exceto no último)
+  Cursor: pointer
+  Hover: background rgba(201,168,76,0.04)
+
+  [Avatar 44x44px, border-radius: 10px, border: 1.5px solid rgba(201,168,76,0.5)]
+    src: /assets/equipe/[nome-sobrenome].png
+    object-fit: cover
+    object-position: center top  /* comentário: ajustar individualmente após upload da foto */
+    Fallback: ícone SVG User outline, cor #C9A84C, fundo #1a1a1a
+
+  [Texto]
+    Nome: Inter 14px, font-weight: 500, color: #F5F0E8
+    Especialidade: Inter 11px, color: rgba(245,240,232,0.5), margin-top: 2px
+
+  [Ícone WhatsApp → lado direito]
+    Lucide: MessageCircle (outline, 18px, cor #C9A84C)
+    Toda a linha é clicável → href abaixo
+```
+
+**TODOS os profissionais redirecionam para o WhatsApp da clínica MBW:**
+```
+href: https://wa.me/5514998762080
+target: _blank
+rel: noopener noreferrer
+```
+Sem mensagem pré-escrita — o chatbot cuida do fluxo.
+
+**Ordem obrigatória dos 15 profissionais:**
+
+| # | Nome | Especialidade | Foto |
+|---|------|---------------|------|
+| 1 | Beta Pilates (Roberta Venanzoni) | Pilates | /assets/equipe/beta-pilates.png |
+| 2 | Beatriz Azevedo | Fisioterapia e Reabilitação | /assets/equipe/beatriz-azevedo.png |
+| 3 | Mariana Guedes | Psicologia · Neuropsicologia | /assets/equipe/mariana-guedes.png |
+| 4 | Pedro Tosi | Ortopedia | /assets/equipe/pedro-tosi.png |
+| 5 | Maria Cláudia Belei | Geriatria | /assets/equipe/maria-claudia-belei.png |
+| 6 | Ligia | Enfermagem | /assets/equipe/ligia.png |
+| 7 | Dra. Erika Okada | Otorrinolaringologia | /assets/equipe/erika-okada.png |
+| 8 | Márcio Magnani | Nutrição · Mediterraneum Nutrition | /assets/equipe/marcio-magnani.png |
+| 9 | Halina | Nutrição | /assets/equipe/halina.png |
+| 10 | Rafael Malfará | Osteopatia | /assets/equipe/rafael-malfara.png |
+| 11 | Luiz Felipe | Odontologia Estética | /assets/equipe/luiz-felipe.png |
+| 12 | Dra. Lorena Bravo | Odontologia | /assets/equipe/lorena-bravo.png |
+| 13 | Sthefania Lorenzetti | Psicologia | /assets/equipe/sthefania-lorenzetti.png |
+| 14 | João Pedro Diniz | Advogado MBW | /assets/equipe/joao-pedro-diniz.png |
+
+> Laura e Dr. Thiago Viana foram removidos da MBW — NÃO incluir.
+> Dra. Fernanda Bento já aparece no Bloco 1 — NÃO repetir aqui.
+
+---
+
+## BLOCO 3 — FALE CONOSCO
+*(nome com branding — substitui "Contatos")*
+
+```
+Card container:
+  background: #141414
+  border: 1px solid rgba(201,168,76,0.15)
+  border-radius: 14px
+  overflow: hidden
+  margin-top: 8px
+```
+
+**Header do accordion (sempre visível):**
+```
+  Ícone Lucide: MessageSquare (outline, 20px, cor #C9A84C)
+  Texto: Fale Conosco
+  Seta ChevronDown rotacionável
+  Height: 56px
+```
+
+**Corpo (expande ao clicar) — dois itens:**
+
+Item 1 — WhatsApp MBW
+```
+  Ícone Lucide: MessageCircle (20px, cor #C9A84C)
+  Texto principal: WhatsApp MBW
+  Subtexto: Atendimento geral
+  Ícone de seta externa: ExternalLink (14px, cor rgba(201,168,76,0.5))
+  href: https://wa.me/5514998762080?text=Ol%C3%A1%2C%20tudo%20bem%3F%20Vim%20pelo%20Linktree%21
+  target: _blank
+```
+
+Item 2 — Locação de Salas
+```
+  Ícone Lucide: Key (20px, cor #C9A84C)
+  Texto principal: Locação de Salas
+  Subtexto: Conheça nossos espaços
+  Ícone ExternalLink (14px)
+  href: https://wa.me/5514996886820?text=Ol%C3%A1%20Jo%C3%A3o%20Weyne%2C%20tudo%20bem%3F%20Tenho%20interesse%20em%20realizar%20uma%20visita%20para%20conhecer%20as%20salas%20dispon%C3%ADveis%20na%20MBW.
+  target: _blank
+```
+
+---
+
+## BLOCO 4 — REDES SOCIAIS
+
+```
+Card container: mesma estética dos outros
+Header:
+  Ícone Lucide: Share2 (outline, 20px, cor #C9A84C)
+  Texto: Redes Sociais
+  Seta ChevronDown rotacionável
+```
+
+**Corpo — dois itens:**
+
+Item 1 — Instagram
+```
+  Ícone Lucide: Instagram (20px, cor #C9A84C)
+  Texto: Instagram
+  Subtexto: @mbwespacointegrativo
+  href: https://www.instagram.com/mbwespacointegrativo
+  target: _blank
+```
+
+Item 2 — Facebook
+```
+  Ícone Lucide: Facebook (20px, cor #C9A84C)
+  Texto: Facebook
+  Subtexto: MBW Espaço Integrativo
+  href: https://www.facebook.com/profile.php?id=61571126841002
+  target: _blank
+```
+
+---
+
+## BLOCO 5 — LOCALIZAÇÃO E ACESSO
+
+```
+Card container: mesma estética
+Header:
+  Ícone Lucide: MapPin (outline, 20px, cor #C9A84C)
+  Texto: Localização e Acesso
+  Seta ChevronDown rotacionável
+```
+
+**Corpo — quatro itens:**
+
+Item 1 — Nossa Localização
+```
+  Ícone Lucide: Navigation (20px, cor #C9A84C)
+  Texto: Nossa Localização
+  Subtexto: R. Genésio Gazola, 691 · Chácara Peixe
+  href: https://maps.app.goo.gl/WXvr54oNYjALQHDz6
+  target: _blank
+```
+
+Item 2 — Avalie a MBW
+```
+  Ícone Lucide: Star (20px, cor #C9A84C)
+  Texto: Avalie a MBW
+  Subtexto: Sua opinião faz a diferença
+  href: https://search.google.com/local/writereview?placeid=ChIJ2ae2a3c03f270a82AAAA
+  ATENÇÃO: o Place ID correto da MBW no Google é extraído do link de busca fornecido
+  (kgs=2ae2a3c03f270a82). Usar o link direto de avaliação abaixo:
+  href: https://www.google.com/maps/place/?q=place_id:ChIJ2ae2a3c03f270a82&hl=pt-BR
+  
+  >> INSTRUÇÃO ESPECIAL: se o link acima não funcionar diretamente para avaliação,
+     usar este fallback que abre diretamente a tela de avaliação do Google:
+  href: https://share.google/XI6XsOocLyk752OKs
+  target: _blank
+```
+
+Item 3 — Como Chegar (reservado)
+```
+  Ícone Lucide: Play (20px, cor rgba(201,168,76,0.4))
+  Texto: Como Chegar
+    color: rgba(245,240,232,0.4)
+  Subtexto: Vídeo em breve
+    color: rgba(245,240,232,0.3)
+  pointer-events: none
+  cursor: default
+  Sem seta externa
+  Badge pequeno: "Em breve" — pill com background rgba(201,168,76,0.1),
+                  borda rgba(201,168,76,0.25), texto dourado 10px, border-radius 99px
+```
+
+Item 4 — Nosso Site (reservado)
+```
+  Ícone Lucide: Globe (20px, cor rgba(201,168,76,0.4))
+  Texto: Nosso Site
+    color: rgba(245,240,232,0.4)
+  Subtexto: Em desenvolvimento
+  pointer-events: none
+  cursor: default
+  Badge "Em breve" igual ao item anterior
+```
+
+---
+
+## RODAPÉ
+
+```
+Margin-top: 40px
+Padding-bottom: 40px
+Text-align: center
+
+Texto pequeno: "Desenvolvido por"
+  font: Inter, 11px, color: rgba(245,240,232,0.3), letter-spacing: 0.05em
+
+Logo AOOBA:
+  src: /assets/logo-aooba.png
+  height: 24px, width: auto
+  margin-top: 6px
+  Dentro de <a href="https://aoobamkt.com.br" target="_blank" rel="noopener noreferrer">
+  Hover: opacity 0.7, transition 200ms
+```
+
+---
+
+## REGRAS TÉCNICAS FINAIS
+
+1. **Estado do accordion**: usar `useState` no React para controlar abertura/fechamento de cada bloco independentemente. Apenas um pode estar aberto por vez (fechar o anterior ao abrir um novo) — ou permitir múltiplos abertos, fica a critério do dev, mas o comportamento deve ser consistente.
+
+2. **Animação do accordion**: usar `max-height` + `opacity` com `transition: all 300ms ease` para suavizar a abertura — nunca `display:none` direto (causa salto visual).
+
+3. **Seta ChevronDown**: rotacionar `180deg` com `transform: rotate(180deg)` via classe condicional quando aberto, `transition: transform 250ms ease`.
+
+4. **Fallback de imagem**: todo `<img>` de avatar deve ter `onError` que substitui o `src` por um SVG inline ou ícone de fallback — nunca deixar imagem quebrada.
+
+5. **object-position individual**: cada `<img>` de profissional deve ter seu `object-position` definido como uma prop ou style inline comentado, para facilitar ajuste posterior sem mexer no CSS global. Exemplo:
+   ```jsx
+   <img
+     src="/assets/equipe/beatriz-azevedo.png"
+     style={{ objectPosition: 'center top' }} // ajustar após upload da foto real
+   />
+   ```
+
+6. **Largura máxima do container**: `max-width: 480px`, `margin: 0 auto` — o Linktree não ocupa a tela inteira em desktop, mantém proporção mobile mesmo em telas maiores.
+
+7. **Padding lateral**: `padding: 0 16px` no container principal.
+
+8. **Gap entre blocos**: `gap: 8px` entre os cards de seção (blocos 2, 3, 4, 5).
+
+9. **Todos os links externos**: `target="_blank"`, `rel="noopener noreferrer"`.
+
+10. **Sem formulários, sem campos de input**: página 100% de redirecionamento.
+
+---
+
+## ARQUIVOS DE ASSETS ESPERADOS NO PROJETO
+
+```
+/assets/logo-mbw.png
+/assets/logo-aooba.png
+/assets/equipe/fernanda-bento.png
+/assets/equipe/beta-pilates.png
+/assets/equipe/beatriz-azevedo.png
+/assets/equipe/mariana-guedes.png
+/assets/equipe/pedro-tosi.png
+/assets/equipe/maria-claudia-belei.png
+/assets/equipe/ligia.png
+/assets/equipe/erika-okada.png
+/assets/equipe/marcio-magnani.png
+/assets/equipe/halina.png
+/assets/equipe/rafael-malfara.png
+/assets/equipe/luiz-felipe.png
+/assets/equipe/lorena-bravo.png
+/assets/equipe/sthefania-lorenzetti.png
+/assets/equipe/joao-pedro-diniz.png
+```
