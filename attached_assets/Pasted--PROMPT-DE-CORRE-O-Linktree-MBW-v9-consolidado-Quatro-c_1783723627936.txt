@@ -1,0 +1,66 @@
+# PROMPT DE CORREÇÃO — Linktree MBW (v9 consolidado)
+
+Quatro correções cirúrgicas. Não alterar mais nada além do especificado.
+
+---
+
+## CORREÇÃO 1 — Link de avaliação Google (Avalie a MBW)
+
+Substituir o link atual do item "Avalie a MBW" pelo link correto abaixo:
+
+```
+href: https://g.page/r/Cecqd0RoApCcEAE/review
+```
+
+Esse é o link direto que abre o formulário de avaliação do Google da MBW. Nenhuma outra alteração nesse item.
+
+---
+
+## CORREÇÃO 2 — Remover Lígia da lista de profissionais
+
+Remover completamente o card da **Lígia (Enfermagem)** da seção "Nossa Equipe". Não deixar espaço vazio onde ela estava.
+
+---
+
+## CORREÇÃO 3 — Reordenação da lista de profissionais
+
+Mover a **Dra. Erika Okada** para a posição 4, empurrando Dr. Pedro Tosi para 5 e Dra. Maria Cláudia Belei para 6. O restante da ordem permanece exatamente igual.
+
+---
+
+## CORREÇÃO 4 — Títulos Dr./Dra. nos nomes
+
+Atualizar os seguintes nomes para incluir o título:
+
+- **Rafael Malfará** → **Dr. Rafael Malfará**
+- **Luiz Felipe** → **Dr. Luiz Felipe**
+- **Pedro Tosi** → **Dr. Pedro Tosi**
+- **Maria Cláudia Belei** → **Dra. Maria Cláudia Belei**
+
+Aplicar em todos os lugares onde esses nomes aparecem na página (card da lista, texto alternativo de imagem, etc).
+
+---
+
+## LISTA FINAL OBRIGATÓRIA — Nossa Equipe (accordion)
+
+Após todas as correções acima, a lista deve ficar exatamente assim:
+
+| # | Nome | Especialidade |
+|---|------|---------------|
+| 1 | Dra. Fernanda Bento | Fundadora · Método Iceberg |
+| 2 | Beta Pilates (Roberta Venanzoni) | Pilates |
+| 3 | Beatriz Azevedo | Fisioterapia e Reabilitação |
+| 4 | Mariana Guedes | Psicologia · Neuropsicologia |
+| 5 | Dra. Erika Okada | Otorrinolaringologia |
+| 6 | Dr. Pedro Tosi | Ortopedia |
+| 7 | Dra. Maria Cláudia Belei | Geriatria |
+| 8 | Márcio Magnani | Nutrição · Mediterraneum Nutrition |
+| 9 | Halina | Nutrição |
+| 10 | Dr. Rafael Malfará | Osteopatia |
+| 11 | Dr. Luiz Felipe | Odontologia Estética |
+| 12 | Dra. Lorena Bravo | Odontologia |
+| 13 | Sthefania Lorenzetti | Psicologia |
+| 14 | João Pedro Diniz | Advogado MBW |
+
+> Dra. Fernanda Bento aparece como primeiro item da lista do accordion E no bloco de destaque (Seção 1) — manter nos dois lugares.
+> Lígia não aparece em nenhuma posição desta lista.

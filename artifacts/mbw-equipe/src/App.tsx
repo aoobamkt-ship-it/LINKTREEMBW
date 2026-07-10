@@ -15,26 +15,25 @@ const CARD    = "#141414";
 const CBORDER = "rgba(201,168,76,0.15)";
 const MBW_WA  = "https://wa.me/5514998762080";
 
-// ── team ────────────────────────────────────────────────────────────
+// ── team (lista final obrigatória v9) ────────────────────────────────
 const team = [
-  { name: "Dra. Fernanda Bento",              specialty: "Fundadora · Método Iceberg",        photo: "/assets/equipe/fernanda-bento.png",      pos: "center top",   borderColor: GREEN },
-  { name: "Beta Pilates (Roberta Venanzoni)", specialty: "Pilates",                            photo: "/assets/equipe/beta-pilates.png",        pos: "center center" },
-  { name: "Beatriz Azevedo",                  specialty: "Fisioterapia e Reabilitação",        photo: "/assets/equipe/beatriz-azevedo.png",     pos: "center top"    },
-  { name: "Mariana Guedes",                   specialty: "Psicologia · Neuropsicologia",       photo: "/assets/equipe/mariana-guedes.png",      pos: "center center" },
-  { name: "Pedro Tosi",                       specialty: "Ortopedia",                          photo: "/assets/equipe/pedro-tosi.png",          pos: "center center" },
-  { name: "Maria Cláudia Belei",              specialty: "Geriatria",                          photo: "/assets/equipe/maria-claudia-belei.png", pos: "center top"    },
-  { name: "Ligia",                            specialty: "Enfermagem",                         photo: "/assets/equipe/ligia.png",               pos: "center top"    },
-  { name: "Dra. Erika Okada",                 specialty: "Otorrinolaringologia",               photo: "/assets/equipe/erika-okada.png",         pos: "center center" },
-  { name: "Márcio Magnani",                   specialty: "Nutrição · Mediterraneum Nutrition", photo: "/assets/equipe/marcio-magnani.png",      pos: "center top"    },
-  { name: "Halina",                           specialty: "Nutrição",                           photo: "/assets/equipe/halina.png",              pos: "center center" },
-  { name: "Rafael Malfará",                   specialty: "Osteopatia",                         photo: "/assets/equipe/rafael-malfara.png",      pos: "center top"    },
-  { name: "Luiz Felipe",                      specialty: "Odontologia Estética",               photo: "/assets/equipe/luiz-felipe.png",         pos: "80% top"       },
-  { name: "Dra. Lorena Bravo",                specialty: "Odontologia",                        photo: "/assets/equipe/lorena-bravo.png",        pos: "center top"    },
-  { name: "Sthefania Lorenzetti",             specialty: "Psicologia",                         photo: "/assets/equipe/sthefania-lorenzetti.png",pos: "center top"    },
-  { name: "João Pedro Diniz",                 specialty: "Advogado MBW",                       photo: "/assets/equipe/joao-pedro-diniz.png",    pos: "center top"    },
+  { name: "Dra. Fernanda Bento",              specialty: "Fundadora · Método Iceberg",         photo: "/assets/equipe/fernanda-bento.png",       pos: "center top",   borderColor: GREEN },
+  { name: "Beta Pilates (Roberta Venanzoni)", specialty: "Pilates",                             photo: "/assets/equipe/beta-pilates.png",         pos: "center center" },
+  { name: "Beatriz Azevedo",                  specialty: "Fisioterapia e Reabilitação",         photo: "/assets/equipe/beatriz-azevedo.png",      pos: "center top"    },
+  { name: "Mariana Guedes",                   specialty: "Psicologia · Neuropsicologia",        photo: "/assets/equipe/mariana-guedes.png",       pos: "center center" },
+  { name: "Dra. Erika Okada",                 specialty: "Otorrinolaringologia",                photo: "/assets/equipe/erika-okada.png",          pos: "center center" },
+  { name: "Dr. Pedro Tosi",                   specialty: "Ortopedia",                           photo: "/assets/equipe/pedro-tosi.png",           pos: "center center" },
+  { name: "Dra. Maria Cláudia Belei",         specialty: "Geriatria",                           photo: "/assets/equipe/maria-claudia-belei.png",  pos: "center top"    },
+  { name: "Márcio Magnani",                   specialty: "Nutrição · Mediterraneum Nutrition",  photo: "/assets/equipe/marcio-magnani.png",       pos: "center top"    },
+  { name: "Halina",                           specialty: "Nutrição",                            photo: "/assets/equipe/halina.png",               pos: "center center" },
+  { name: "Dr. Rafael Malfará",               specialty: "Osteopatia",                          photo: "/assets/equipe/rafael-malfara.png",       pos: "center top"    },
+  { name: "Dr. Luiz Felipe",                  specialty: "Odontologia Estética",                photo: "/assets/equipe/luiz-felipe.png",          pos: "80% top"       },
+  { name: "Dra. Lorena Bravo",                specialty: "Odontologia",                         photo: "/assets/equipe/lorena-bravo.png",         pos: "center top"    },
+  { name: "Sthefania Lorenzetti",             specialty: "Psicologia",                          photo: "/assets/equipe/sthefania-lorenzetti.png", pos: "center top"    },
+  { name: "João Pedro Diniz",                 specialty: "Advogado MBW",                        photo: "/assets/equipe/joao-pedro-diniz.png",     pos: "center top"    },
 ];
 
-// ── inline brand icons ───────────────────────────────────────────────
+// ── brand icons ──────────────────────────────────────────────────────
 function IcoInstagram({ size = 20 }: { size?: number }) {
   return (
     <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
@@ -64,7 +63,7 @@ function Avatar({
     <div style={{
       width: size, height: size, minWidth: size,
       borderRadius: 12,
-      border: `1.5px solid ${err ? borderColor + "80" : borderColor}`,
+      border: `${size >= 80 ? 2 : 1.5}px solid ${err ? borderColor + "80" : borderColor}`,
       background: err ? `${borderColor}15` : "#111",
       color: borderColor, overflow: "hidden",
       display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0,
@@ -96,12 +95,7 @@ function AccordionBlock({
   children: React.ReactNode;
 }) {
   return (
-    <div style={{
-      background: CARD,
-      border: `1px solid ${CBORDER}`,
-      borderRadius: 16,
-      overflow: "hidden",
-    }}>
+    <div style={{ background: CARD, border: `1px solid ${CBORDER}`, borderRadius: 16, overflow: "hidden" }}>
       <button
         onClick={onToggle}
         style={{
@@ -188,7 +182,6 @@ function LinkRow({
   );
 
   if (disabled || !href) return inner;
-
   return (
     <a href={href} target="_blank" rel="noopener noreferrer" style={{ display: "block", textDecoration: "none" }}>
       {inner}
@@ -199,7 +192,7 @@ function LinkRow({
 // ── main ─────────────────────────────────────────────────────────────
 export default function App() {
   const [logoErr, setLogoErr] = useState(false);
-  const [open, setOpen] = useState<string | null>(null);
+  const [open, setOpen]       = useState<string | null>(null);
   const toggle = (id: string) => setOpen(prev => prev === id ? null : id);
 
   return (
@@ -209,24 +202,82 @@ export default function App() {
         {/* HEADER */}
         <div style={{ paddingTop: 36, paddingBottom: 28, display: "flex", flexDirection: "column", alignItems: "center", gap: 16 }}>
           {logoErr ? (
-            <span style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: 32, fontWeight: 600, color: GOLD, letterSpacing: "0.1em" }}>
-              MBW
-            </span>
+            <span style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: 32, fontWeight: 600, color: GOLD, letterSpacing: "0.1em" }}>MBW</span>
           ) : (
-            <img
-              src="/assets/logo-mbw.png"
-              alt="MBW"
-              onError={() => setLogoErr(true)}
-              style={{ height: 44, width: "auto" }}
-            />
+            <img src="/assets/logo-mbw.png" alt="MBW" onError={() => setLogoErr(true)} style={{ height: 44, width: "auto" }} />
           )}
           <div style={{ width: 48, height: 1, background: "rgba(201,168,76,0.25)" }} />
+        </div>
+
+        {/* BLOCO DESTAQUE — Dra. Fernanda Bento */}
+        <div style={{
+          background: "linear-gradient(145deg, #1a2420 0%, #0f1a16 100%)",
+          border: "1px solid rgba(97,122,106,0.4)",
+          borderRadius: 16, padding: 28, marginBottom: 10,
+        }}>
+          <div style={{ display: "flex", alignItems: "center", gap: 16, marginBottom: 16 }}>
+            <Avatar
+              photo="/assets/equipe/fernanda-bento.png"
+              name="Dra. Fernanda Bento"
+              pos="center top" // ajustar após upload da foto real
+              size={88}
+              borderColor={GREEN}
+            />
+            <div>
+              <h1 style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: 24, fontWeight: 500, color: TXT, margin: 0, lineHeight: 1.2 }}>
+                Dra. Fernanda Bento
+              </h1>
+              <p style={{ fontFamily: "Inter", fontSize: 13, letterSpacing: "0.08em", color: "rgba(97,122,106,0.9)", textTransform: "uppercase", margin: "6px 0 0" }}>
+                Fundadora · Método Iceberg
+              </p>
+            </div>
+          </div>
+
+          <div style={{ height: 1, background: "rgba(97,122,106,0.2)", margin: "0 0 16px" }} />
+
+          <div style={{ display: "flex", gap: 8 }}>
+            <a
+              href="https://drafernandabento.com.br"
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{
+                flex: 1, display: "flex", alignItems: "center", justifyContent: "center",
+                gap: 7, height: 44, borderRadius: 8,
+                background: GREEN, color: "#fff",
+                fontFamily: "Inter", fontSize: 13, fontWeight: 500,
+                textDecoration: "none", transition: "all 200ms ease",
+              }}
+              onMouseEnter={e => { (e.currentTarget as HTMLElement).style.opacity = "0.85"; (e.currentTarget as HTMLElement).style.transform = "translateY(-1px)"; }}
+              onMouseLeave={e => { (e.currentTarget as HTMLElement).style.opacity = "1"; (e.currentTarget as HTMLElement).style.transform = "none"; }}
+            >
+              <Globe size={16} />
+              Site Pessoal
+            </a>
+
+            <a
+              href="#" // TODO: inserir URL do canal YouTube da Dra. Fernanda
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{
+                flex: 1, display: "flex", alignItems: "center", justifyContent: "center",
+                gap: 7, height: 44, borderRadius: 8,
+                background: "transparent", border: `1px solid ${GREEN}`,
+                color: GREEN, fontFamily: "Inter", fontSize: 13, fontWeight: 500,
+                textDecoration: "none", transition: "all 200ms ease",
+              }}
+              onMouseEnter={e => { (e.currentTarget as HTMLElement).style.opacity = "0.85"; (e.currentTarget as HTMLElement).style.transform = "translateY(-1px)"; }}
+              onMouseLeave={e => { (e.currentTarget as HTMLElement).style.opacity = "1"; (e.currentTarget as HTMLElement).style.transform = "none"; }}
+            >
+              <Youtube size={16} />
+              YouTube
+            </a>
+          </div>
         </div>
 
         {/* ACCORDION BLOCKS */}
         <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
 
-          {/* BLOCO 1 — Nossa Equipe */}
+          {/* Nossa Equipe */}
           <AccordionBlock
             icon={<Users size={20} strokeWidth={1.75} />}
             label="Nossa Equipe"
@@ -234,13 +285,7 @@ export default function App() {
             onToggle={() => toggle("equipe")}
           >
             {team.map((pro, i) => (
-              <a
-                key={i}
-                href={MBW_WA}
-                target="_blank"
-                rel="noopener noreferrer"
-                style={{ display: "block", textDecoration: "none" }}
-              >
+              <a key={i} href={MBW_WA} target="_blank" rel="noopener noreferrer" style={{ display: "block", textDecoration: "none" }}>
                 <div
                   style={{
                     display: "flex", alignItems: "center", gap: 12,
@@ -272,7 +317,7 @@ export default function App() {
             ))}
           </AccordionBlock>
 
-          {/* BLOCO 2 — Fale Conosco */}
+          {/* Fale Conosco */}
           <AccordionBlock
             icon={<MessageSquare size={20} strokeWidth={1.75} />}
             label="Fale Conosco"
@@ -294,7 +339,7 @@ export default function App() {
             />
           </AccordionBlock>
 
-          {/* BLOCO 3 — Redes Sociais */}
+          {/* Redes Sociais */}
           <AccordionBlock
             icon={<Share2 size={20} strokeWidth={1.75} />}
             label="Redes Sociais"
@@ -316,7 +361,7 @@ export default function App() {
             />
           </AccordionBlock>
 
-          {/* BLOCO 4 — Localização e Acesso */}
+          {/* Localização e Acesso */}
           <AccordionBlock
             icon={<MapPin size={20} strokeWidth={1.75} />}
             label="Localização e Acesso"
@@ -333,7 +378,7 @@ export default function App() {
               icon={<Star size={20} strokeWidth={1.75} />}
               label="Avalie a MBW"
               sub="Sua opinião faz a diferença"
-              href="https://search.google.com/local/writereview?placeid=ChIJvgmmrQMg2ZQR3iuvWC1o4QA"
+              href="https://g.page/r/Cecqd0RoApCcEAE/review"
             />
             <LinkRow
               icon={<Play size={20} strokeWidth={1.75} />}
