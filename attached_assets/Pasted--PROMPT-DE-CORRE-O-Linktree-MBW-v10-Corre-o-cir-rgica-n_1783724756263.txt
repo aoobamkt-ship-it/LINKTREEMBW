@@ -1,0 +1,93 @@
+# PROMPT DE CORREÇÃO — Linktree MBW (v10)
+
+Correção cirúrgica única. Não alterar mais nada além do especificado.
+
+---
+
+## CORREÇÃO — Remover o card de destaque da Dra. Fernanda Bento do topo da página
+
+Remover completamente o bloco/card de destaque da Dra. Fernanda Bento que aparece acima das seções de accordion (o card verde escuro com foto, nome, subtítulo e botões Site Pessoal e YouTube).
+
+Ela já aparece como primeiro item dentro do accordion "Nossa Equipe" — essa entrada deve ser mantida exatamente como está, sem nenhuma alteração.
+
+Após a remoção, a página deve ficar assim:
+
+```
+[Logo MBW]
+[Separador decorativo]
+
+[Accordion] Nossa Equipe         ↓
+[Accordion] Fale Conosco         ↓
+[Accordion] Redes Sociais        ↓
+[Accordion] Localização e Acesso ↓
+
+[Rodapé AOOBA]
+```
+
+Nenhuma outra alteração na página.
+
+---
+
+## CORREÇÃO ADICIONAL — Otimização mobile
+
+Otimizar toda a página para visualização mobile (base 390px). Aplicar os ajustes abaixo sem alterar cores, fontes, estrutura de seções ou lógica dos accordions.
+
+**Container principal:**
+```
+max-width: 480px
+margin: 0 auto
+padding: 0 16px
+box-sizing: border-box
+```
+
+**Header (logo + separador):**
+```
+padding-top: 24px
+padding-bottom: 16px
+Logo: height 36px
+Separador: width 32px, margin-bottom: 16px
+```
+
+**Accordions — header de cada seção:**
+```
+height: 52px
+padding: 0 16px
+font-size: 15px
+border-radius: 12px
+```
+
+**Accordions — itens internos (profissionais, botões):**
+```
+padding: 12px 16px
+Avatar: 44x44px, border-radius: 10px
+Nome: font-size 14px
+Especialidade: font-size 11px
+gap entre avatar e texto: 12px
+```
+
+**Gap entre os blocos de accordion:**
+```
+gap: 8px
+```
+
+**Botões internos (Site Pessoal, YouTube, WhatsApp, Facebook, etc):**
+```
+height: 44px (touch target mínimo)
+font-size: 13px
+border-radius: 8px
+width: 100%
+```
+
+**Rodapé:**
+```
+margin-top: 32px
+padding-bottom: 32px
+font-size: 11px
+Logo AOOBA: height 22px
+```
+
+**Regras gerais:**
+- Nenhum elemento deve causar scroll horizontal em 390px
+- Todos os textos devem caber na tela sem truncar ou quebrar de forma estranha
+- Evitar padding ou margin excessivos que criem grandes espaços vazios entre seções
+- Testar abertura de cada accordion para garantir que o conteúdo interno não vaza para fora do container

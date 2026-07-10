@@ -15,7 +15,7 @@ const CARD    = "#141414";
 const CBORDER = "rgba(201,168,76,0.15)";
 const MBW_WA  = "https://wa.me/5514998762080";
 
-// ── team (lista final obrigatória v9) ────────────────────────────────
+// ── team ────────────────────────────────────────────────────────────
 const team = [
   { name: "Dra. Fernanda Bento",              specialty: "Fundadora · Método Iceberg",         photo: "/assets/equipe/fernanda-bento.png",       pos: "center top",   borderColor: GREEN },
   { name: "Beta Pilates (Roberta Venanzoni)", specialty: "Pilates",                             photo: "/assets/equipe/beta-pilates.png",         pos: "center center" },
@@ -62,8 +62,8 @@ function Avatar({
   return (
     <div style={{
       width: size, height: size, minWidth: size,
-      borderRadius: 12,
-      border: `${size >= 80 ? 2 : 1.5}px solid ${err ? borderColor + "80" : borderColor}`,
+      borderRadius: 10,
+      border: `1.5px solid ${err ? borderColor + "80" : borderColor}`,
       background: err ? `${borderColor}15` : "#111",
       color: borderColor, overflow: "hidden",
       display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0,
@@ -95,22 +95,22 @@ function AccordionBlock({
   children: React.ReactNode;
 }) {
   return (
-    <div style={{ background: CARD, border: `1px solid ${CBORDER}`, borderRadius: 16, overflow: "hidden" }}>
+    <div style={{ background: CARD, border: `1px solid ${CBORDER}`, borderRadius: 12, overflow: "hidden" }}>
       <button
         onClick={onToggle}
         style={{
-          width: "100%", height: 60,
+          width: "100%", height: 52,
           display: "flex", alignItems: "center",
-          gap: 12, padding: "0 20px",
+          gap: 12, padding: "0 16px",
           background: "transparent", border: "none",
-          cursor: "pointer", color: TXT,
+          cursor: "pointer",
           transition: "background 200ms ease",
         }}
         onMouseEnter={e => (e.currentTarget.style.background = "rgba(201,168,76,0.05)")}
         onMouseLeave={e => (e.currentTarget.style.background = "transparent")}
       >
         <span style={{ color: GOLD, display: "flex", flexShrink: 0 }}>{icon}</span>
-        <span style={{ flex: 1, textAlign: "left", fontFamily: "Inter", fontSize: 16, fontWeight: 500, color: TXT }}>
+        <span style={{ flex: 1, textAlign: "left", fontFamily: "Inter", fontSize: 15, fontWeight: 500, color: TXT }}>
           {label}
         </span>
         <ChevronDown
@@ -152,13 +152,14 @@ function LinkRow({
     <div
       style={{
         display: "flex", alignItems: "center", gap: 14,
-        padding: "14px 20px",
+        padding: "12px 16px",
         borderBottom: last ? "none" : "1px solid rgba(255,255,255,0.04)",
         background: "transparent",
         opacity: disabled ? 0.45 : 1,
         cursor: disabled ? "default" : "pointer",
         transition: "background 200ms ease",
-        minHeight: 48,
+        minHeight: 44,
+        boxSizing: "border-box",
         pointerEvents: disabled ? "none" : "auto",
       }}
       onMouseEnter={e => { if (!disabled) (e.currentTarget as HTMLElement).style.background = "rgba(201,168,76,0.04)"; }}
@@ -166,7 +167,7 @@ function LinkRow({
     >
       <span style={{ color: disabled ? `${GOLD}66` : GOLD, display: "flex", flexShrink: 0 }}>{icon}</span>
       <div style={{ flex: 1, minWidth: 0 }}>
-        <p style={{ fontFamily: "Inter", fontSize: 14, fontWeight: 500, color: disabled ? `${TXT}66` : TXT, margin: 0 }}>{label}</p>
+        <p style={{ fontFamily: "Inter", fontSize: 13, fontWeight: 500, color: disabled ? `${TXT}66` : TXT, margin: 0 }}>{label}</p>
         {sub && <p style={{ fontFamily: "Inter", fontSize: 11, color: disabled ? "rgba(245,240,232,0.3)" : TXT2, margin: "2px 0 0" }}>{sub}</p>}
       </div>
       {disabled ? (
@@ -196,86 +197,21 @@ export default function App() {
   const toggle = (id: string) => setOpen(prev => prev === id ? null : id);
 
   return (
-    <div style={{ minHeight: "100dvh", background: "#0A0A0A", display: "flex", justifyContent: "center" }}>
-      <div style={{ width: "100%", maxWidth: 520, margin: "0 auto", padding: "0 20px 48px" }}>
+    <div style={{ minHeight: "100dvh", background: "#0A0A0A", display: "flex", justifyContent: "center", boxSizing: "border-box" }}>
+      <div style={{ width: "100%", maxWidth: 480, margin: "0 auto", padding: "0 16px 32px", boxSizing: "border-box" }}>
 
         {/* HEADER */}
-        <div style={{ paddingTop: 36, paddingBottom: 28, display: "flex", flexDirection: "column", alignItems: "center", gap: 16 }}>
+        <div style={{ paddingTop: 24, paddingBottom: 16, display: "flex", flexDirection: "column", alignItems: "center", gap: 12 }}>
           {logoErr ? (
-            <span style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: 32, fontWeight: 600, color: GOLD, letterSpacing: "0.1em" }}>MBW</span>
+            <span style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: 28, fontWeight: 600, color: GOLD, letterSpacing: "0.1em" }}>MBW</span>
           ) : (
-            <img src="/assets/logo-mbw.png" alt="MBW" onError={() => setLogoErr(true)} style={{ height: 44, width: "auto" }} />
+            <img src="/assets/logo-mbw.png" alt="MBW" onError={() => setLogoErr(true)} style={{ height: 36, width: "auto" }} />
           )}
-          <div style={{ width: 48, height: 1, background: "rgba(201,168,76,0.25)" }} />
-        </div>
-
-        {/* BLOCO DESTAQUE — Dra. Fernanda Bento */}
-        <div style={{
-          background: "linear-gradient(145deg, #1a2420 0%, #0f1a16 100%)",
-          border: "1px solid rgba(97,122,106,0.4)",
-          borderRadius: 16, padding: 28, marginBottom: 10,
-        }}>
-          <div style={{ display: "flex", alignItems: "center", gap: 16, marginBottom: 16 }}>
-            <Avatar
-              photo="/assets/equipe/fernanda-bento.png"
-              name="Dra. Fernanda Bento"
-              pos="center top" // ajustar após upload da foto real
-              size={88}
-              borderColor={GREEN}
-            />
-            <div>
-              <h1 style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: 24, fontWeight: 500, color: TXT, margin: 0, lineHeight: 1.2 }}>
-                Dra. Fernanda Bento
-              </h1>
-              <p style={{ fontFamily: "Inter", fontSize: 13, letterSpacing: "0.08em", color: "rgba(97,122,106,0.9)", textTransform: "uppercase", margin: "6px 0 0" }}>
-                Fundadora · Método Iceberg
-              </p>
-            </div>
-          </div>
-
-          <div style={{ height: 1, background: "rgba(97,122,106,0.2)", margin: "0 0 16px" }} />
-
-          <div style={{ display: "flex", gap: 8 }}>
-            <a
-              href="https://drafernandabento.com.br"
-              target="_blank"
-              rel="noopener noreferrer"
-              style={{
-                flex: 1, display: "flex", alignItems: "center", justifyContent: "center",
-                gap: 7, height: 44, borderRadius: 8,
-                background: GREEN, color: "#fff",
-                fontFamily: "Inter", fontSize: 13, fontWeight: 500,
-                textDecoration: "none", transition: "all 200ms ease",
-              }}
-              onMouseEnter={e => { (e.currentTarget as HTMLElement).style.opacity = "0.85"; (e.currentTarget as HTMLElement).style.transform = "translateY(-1px)"; }}
-              onMouseLeave={e => { (e.currentTarget as HTMLElement).style.opacity = "1"; (e.currentTarget as HTMLElement).style.transform = "none"; }}
-            >
-              <Globe size={16} />
-              Site Pessoal
-            </a>
-
-            <a
-              href="#" // TODO: inserir URL do canal YouTube da Dra. Fernanda
-              target="_blank"
-              rel="noopener noreferrer"
-              style={{
-                flex: 1, display: "flex", alignItems: "center", justifyContent: "center",
-                gap: 7, height: 44, borderRadius: 8,
-                background: "transparent", border: `1px solid ${GREEN}`,
-                color: GREEN, fontFamily: "Inter", fontSize: 13, fontWeight: 500,
-                textDecoration: "none", transition: "all 200ms ease",
-              }}
-              onMouseEnter={e => { (e.currentTarget as HTMLElement).style.opacity = "0.85"; (e.currentTarget as HTMLElement).style.transform = "translateY(-1px)"; }}
-              onMouseLeave={e => { (e.currentTarget as HTMLElement).style.opacity = "1"; (e.currentTarget as HTMLElement).style.transform = "none"; }}
-            >
-              <Youtube size={16} />
-              YouTube
-            </a>
-          </div>
+          <div style={{ width: 32, height: 1, background: "rgba(201,168,76,0.25)" }} />
         </div>
 
         {/* ACCORDION BLOCKS */}
-        <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
+        <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
 
           {/* Nossa Equipe */}
           <AccordionBlock
@@ -289,9 +225,10 @@ export default function App() {
                 <div
                   style={{
                     display: "flex", alignItems: "center", gap: 12,
-                    padding: "16px 20px",
+                    padding: "12px 16px",
                     borderBottom: i < team.length - 1 ? "1px solid rgba(255,255,255,0.04)" : "none",
-                    cursor: "pointer", transition: "background 200ms ease", minHeight: 48,
+                    cursor: "pointer", transition: "background 200ms ease", minHeight: 44,
+                    boxSizing: "border-box",
                   }}
                   onMouseEnter={e => { (e.currentTarget as HTMLElement).style.background = "rgba(201,168,76,0.04)"; }}
                   onMouseLeave={e => { (e.currentTarget as HTMLElement).style.background = "transparent"; }}
@@ -300,18 +237,18 @@ export default function App() {
                     photo={pro.photo}
                     name={pro.name}
                     pos={pro.pos}
-                    size={52}
+                    size={44}
                     borderColor={pro.borderColor ?? `${GOLD}80`}
                   />
                   <div style={{ flex: 1, minWidth: 0 }}>
-                    <p style={{ fontFamily: "Inter", fontSize: 15, fontWeight: 500, color: TXT, margin: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+                    <p style={{ fontFamily: "Inter", fontSize: 14, fontWeight: 500, color: TXT, margin: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
                       {pro.name}
                     </p>
-                    <p style={{ fontFamily: "Inter", fontSize: 12, color: TXT2, margin: "2px 0 0", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+                    <p style={{ fontFamily: "Inter", fontSize: 11, color: TXT2, margin: "2px 0 0", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
                       {pro.specialty}
                     </p>
                   </div>
-                  <MessageCircle size={18} style={{ color: GOLD, flexShrink: 0 }} strokeWidth={1.75} />
+                  <MessageCircle size={16} style={{ color: GOLD, flexShrink: 0 }} strokeWidth={1.75} />
                 </div>
               </a>
             ))}
@@ -398,7 +335,7 @@ export default function App() {
         </div>
 
         {/* FOOTER */}
-        <div style={{ marginTop: 48, paddingBottom: 48, textAlign: "center", display: "flex", flexDirection: "column", alignItems: "center", gap: 6 }}>
+        <div style={{ marginTop: 32, paddingBottom: 32, textAlign: "center", display: "flex", flexDirection: "column", alignItems: "center", gap: 6 }}>
           <p style={{ fontFamily: "Inter", fontSize: 11, color: "rgba(245,240,232,0.3)", letterSpacing: "0.05em", margin: 0 }}>
             Desenvolvido por
           </p>
@@ -410,7 +347,7 @@ export default function App() {
             onMouseEnter={e => { (e.currentTarget as HTMLElement).style.opacity = "0.7"; }}
             onMouseLeave={e => { (e.currentTarget as HTMLElement).style.opacity = "1"; }}
           >
-            <img src="/assets/logo-aooba.png" alt="AOOBA Mkt" style={{ height: 24, width: "auto", display: "block" }} />
+            <img src="/assets/logo-aooba.png" alt="AOOBA Mkt" style={{ height: 22, width: "auto", display: "block" }} />
           </a>
         </div>
 
