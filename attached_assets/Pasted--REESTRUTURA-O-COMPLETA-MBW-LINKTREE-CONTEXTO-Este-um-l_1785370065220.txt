@@ -1,0 +1,149 @@
+■■■ REESTRUTURAÇÃO COMPLETA — MBW LINKTREE ■■■
+# CONTEXTO
+Este é um linktree mobile-first para a MBW Espaço Integrativo, clínica premium de saúde
+integrativa. O site SERÁ VISTO EXCLUSIVAMENTE NO CELULAR (link na bio do Instagram). Precisa
+transmitir: autoridade médica, sofisticação, confiança.
+Stack atual: React (Vite), hospedado no Replit.
+Paleta: fundo #0A0A0A, gold accent #C9A84C, texto branco.
+■■■ INSTALAÇÕES NECESSÁRIAS ■■■
+1. Instalar Framer Motion: npm install framer-motion
+2. Adicionar fontes Google (via @import no CSS ou link no head):
+- Playfair Display (700, 800) — headings e nomes
+- DM Sans (400, 500, 600) — corpo
+- Cormorant Garamond (400 italic) — subtítulos de especialidade
+■■■ ESTRUTURA DA PÁGINA (mobile-first, max-width: 480px) ■■■
+SEÇÃO 1 — HEADER / HERO (fixo no topo, não é accordion)
+- Logo MBW centralizado
+- Animação de entrada: fade-in + scale(0.95→1) em 600ms
+- Abaixo do logo: linha dourada decorativa (40px × 2px, #C9A84C)
+- Subtexto: "Espaço Integrativo" em Cormorant Garamond italic, 14px
+SEÇÃO 2 — CARD DESTAQUE DA FUNDADORA (FORA do accordion)
+- Card separado, SEMPRE VISÍVEL, nunca dentro de 'Nossa Equipe'
+- Foto Dra. Fernanda: aspect-ratio 3:4, border-radius: 16px, width: 100%
+- Overlay gradient: linear-gradient(transparent 50%, rgba(0,0,0,0.8))
+- Badge "FUNDADORA" dourado (10px, letter-spacing: 0.1em, uppercase)
+- Nome: "Dra. Fernanda Bento" — Playfair Display 700, 22px
+- Subtítulo: "Harmonização Facial" — Cormorant italic 15px, #C9A84C
+- SEM textinho extra, SEM 'Método Iceberg', SEM descrição
+- Glassmorphism: rgba(201,168,76,0.04), border rgba(201,168,76,0.2), blur(20px)
+- Animação: fade-up (translateY(20px)→0 + opacity) delay 200ms
+SEÇÃO 3 — NOSSA EQUIPE (accordion com GRID de cards)
+- Ao abrir: GRID 2 colunas (NÃO lista plana)
+- Cada card: foto 1:1, border-radius 12px, nome Playfair 600 15px
+- Especialidade: DM Sans 400 12px #8B8578
+- Glass: rgba(255,255,255,0.03), border rgba(255,255,255,0.06)
+- Hover: translateY(-3px) + shadow glow dourado
+- Stagger: cada card fade-up com delay 60ms
+# ORDEM DOS PROFISSIONAIS (exatamente nesta ordem):
+1. Roberta Venanzonii — Pilates
+2. Beatriz Azevedo — Fisioterapia e Reabilitação
+3. Mariana Guedes — Psicoterapia Infantil
+4. Dra. Erika Okada — Otorrinolaringologia
+5. Dra. Maria Cláudia Belei — Médica Focada em Geriatria
+6. Dr. Pedro Tosi — Médico Focado em Ortopedia
+7. Lígia Picinin — Enfermagem Estética ← NOVA PROFISSIONAL
+■ A FOTO DA LÍGIA SERÁ ADICIONADA PELO OPERADOR.
+Criar card com placeholder (silhueta/ícone de pessoa em tom
+dourado sutil sobre fundo #141412). Mesmo componente dos outros.
+Quando o operador fornecer a foto, substituir o src da imagem.
+Ex: { name: 'Lígia Picinin', role: 'Enfermagem Estética',
+image: '/images/ligia-picinin.jpg' }
+8. Márcio Magnani — Nutricionista
+9. Halina — Nutricionista
+10. Dr. Rafael Malfaré — Osteopatia
+11. Dr. Luiz Felipe — Cirurgião Dentista Focado em Estética
+12. Dra. Lorena Bravo — Cirurgiã Dentista
+13. Sthefania Lorenzetti — Psicologia
+14. João Pedro Diniz — Assessor Jurídico MBW
+SEÇÃO 4 — FALE CONOSCO (accordion)
+- "WhatsApp MBW" → Atendimento geral → link wa.me
+- "Locação de Salas" → Conheça nossos espaços → link wa.me
+SEÇÃO 5 — REDES SOCIAIS (accordion)
+- Instagram: @mbwespacointegrativo
+- Facebook: MBW Espaço Integrativo
+- Hover com cor da rede (Instagram gradient, Facebook blue)
+SEÇÃO 6 — LOCALIZAÇÃO E ACESSO (accordion)
+- Nossa Localização: R. Genésio Gazola, 691 · Chácara Peixe
+- Avalie a MBW: link Google Reviews
+- REMOVER "Como Chegar" e "Nosso Site" (os "Em breve")
+FOOTER
+- Desenvolvido por + logo AOOBA Mkt (aoobamkt.com.br)
+- Font-size: 11px, cor #6B6458, padding-bottom: 32px
+■■■ ANIMAÇÕES OBRIGATÓRIAS (Framer Motion) ■■■
+1. Page load sequence (orquestrada):
+0ms: fundo | 200ms: logo fade+scale | 400ms: linha dourada
+600ms: card Dra. Fernanda fade-up | 800ms: accordions stagger
+2. Accordion open/close:
+AnimatePresence, height auto + fade, 400ms ease [0.16,1,0.3,1]
+Chevron rotaciona 180°
+3. Cards equipe stagger:
+Cada card: translateY(16px)→0 + opacity 0→1, delay 60ms
+4. Hover em TODOS os cards/botões:
+Cards: translateY(-3px) + shadow glow dourado
+Accordions: brightness sutil + border glow
+Links: scale(1.02) + glow
+5. Scroll-triggered (whileInView):
+Cada seção fade-up, threshold 0.1, triggerOnce: true
+6. Micro-interactions:
+Tap: scale(0.98) momentâneo | WhatsApp: pulse infinito
+■■■ CSS TÉCNICO ■■■
+# Glassmorphism cards:
+.glass-card {
+background: rgba(255,255,255,0.03);
+backdrop-filter: blur(20px);
+border: 1px solid rgba(255,255,255,0.06);
+border-radius: 16px;
+}
+# Accordion headers:
+.accordion-trigger {
+background: rgba(201,168,76,0.04);
+border: 1px solid rgba(201,168,76,0.12);
+border-radius: 14px;
+backdrop-filter: blur(12px);
+}
+# Performance: só transform + opacity. NUNCA width/height/margin.
+# Acessibilidade: @media (prefers-reduced-motion: reduce)
+■■■ TIPOGRAFIA ■■■
+--font-display: 'Playfair Display', Georgia, serif;
+--font-body: 'DM Sans', 'Inter', system-ui, sans-serif;
+--font-accent: 'Cormorant Garamond', Georgia, serif;
+■■■ PALETA ■■■
+--bg-primary: #0A0A0A; --bg-surface: #141412; --bg-raised: #1C1C18;
+--gold-primary: #C9A84C; --gold-hover: #D4B85A;
+--gold-glow: rgba(201,168,76,0.15); --gold-subtle: rgba(201,168,76,0.06);
+--text-primary: #FFF; --text-muted: #8B8578; --text-dim: #5A5548;
+■■■ REGRAS MOBILE-FIRST ■■■
+1. max-width: 420px centrado | 2. padding: 16px
+3. Grid equipe: 2 colunas, gap 12px | 4. Touch targets ≥ 44px
+5. safe-area-inset-bottom | 6. Font-size mín: 12px
+7. loading='lazy' nas imagens | 8. scroll-behavior: smooth
+9. -webkit-tap-highlight-color: transparent
+10. Testar em 375×812 (iPhone SE) e 390×844 (iPhone 14)
+■■■ NÃO FAZER ■■■
+- NÃO mostrar seções "Em breve"
+- NÃO usar lista plana para equipe — usar GRID de CARDS
+- NÃO colocar Dra. Fernanda dentro do accordion
+- NÃO usar só Inter — adicionar Playfair + Cormorant
+- NÃO deixar border-radius: 0px — usar 12-16px
+- NÃO animar width/height/margin — só transform + opacity
+- NÃO esquecer Lígia Picinin (placeholder até foto chegar)
+- NÃO colocar "Método Iceberg" — é "Harmonização Facial"
+- NÃO fazer cards sem hover effect
+- NÃO fazer página sem animação de entrada
+05 Checklist de Validação
+■ Logo MBW faz fade-in com scale ao carregar
+■ Dra. Fernanda tem card destaque fora do accordion, com "Harmonização Facial"
+■ Lígia Picinin aparece na equipe como "Enfermagem Estética" (com placeholder de foto)
+■ Equipe em grid 2 colunas com cards (não lista)
+■ Cards têm hover com elevation + glow dourado
+■ Accordions abrem com animação suave (Framer Motion)
+■ Stagger na entrada dos cards (60ms entre cada)
+■ Fontes: Playfair Display (headings) + DM Sans (corpo)
+■ Border-radius 12-16px em todos os cards
+■ Glassmorphism sutil (backdrop-blur) nos cards
+■ "Como Chegar" e "Nosso Site" removidos
+■ Nomes e especialidades conferidos com a print
+■ João Pedro Diniz como Assessor Jurídico MBW
+■ Funciona bem em 375x812 (iPhone SE) e 390x844 (iPhone 14)
+■ Touch targets >= 44px
+■ prefers-reduced-motion respeitado
