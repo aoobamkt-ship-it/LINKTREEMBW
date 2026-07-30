@@ -1,0 +1,128 @@
+02 Prompt de Reestruturação — VERSÃO CORRIGIDA
+Copie e cole este prompt no Replit Agent, Cursor, ou qualquer AI.
+=== CORREÇÕES URGENTES — MBW LINKTREE ===
+# CONTEXTO
+Linktree mobile-first da MBW Espaço Integrativo. React (Vite), Replit.
+O site já tem animações, grid de cards e glassmorphism implementados.
+As correções abaixo são ajustes na estrutura, nomes e links.
+=== CORREÇÃO 1: DRA. FERNANDA DENTRO DO ACCORDION ===
+REMOVER o card hero separado da Dra. Fernanda Bento de fora do accordion.
+Ela deve ser a PRIMEIRA profissional DENTRO de "Nossa Equipe".
+Manter destaque visual dentro do grid:
+- Card dela ocupa as 2 colunas inteiras (grid-column: span 2)
+- Foto maior que os outros (aspect-ratio 3:4)
+- Badge "FUNDADORA" dourado no canto superior
+- Nome: "Dra. Fernanda Bento" — Playfair Display 700
+- Subtítulo: "Harmonização Facial" em itálico dourado
+- Overlay gradient na foto: linear-gradient(transparent 50%, rgba(0,0,0,0.8))
+- Link WhatsApp igual aos outros profissionais
+Resultado: ao abrir o accordion "Nossa Equipe", a Dra. Fernanda
+aparece primeiro como card destaque (2 colunas) seguida pelo grid
+normal dos outros profissionais (2 colunas alternadas).
+=== CORREÇÃO 2: NOMES ===
+Alterar "Lígia Picinin" para "Lígia Pichinin" (com CH)
+- Especialidade mantém: "Enfermagem Estética"
+- A foto da Lígia será fornecida pelo operador.
+Manter placeholder (silhueta/ícone pessoa em tom dourado sobre #141412)
+até a foto chegar. Quando chegar, substituir o src da imagem.
+Alterar "Dr. Rafael Malfaré" para "Dr. Rafael Malfará"
+- Acento no último A, não no E
+=== CORREÇÃO 3: WHATSAPP PERSONALIZADO ===
+TODOS os profissionais devem ter link WhatsApp com mensagem personalizada.
+Formato do link:
+https://wa.me/5514998762080?text=Olá, gostaria de falar com
+[NOME DO PROFISSIONAL], você poderia me encaminhar?
+O texto deve ser URL-encoded. Exemplo para cada profissional:
+# LINKS WHATSAPP PARA CADA PROFISSIONAL:
+1. Dra. Fernanda Bento:
+wa.me/5514998762080?text=Ol%C3%A1%2C%20gostaria%20de%20falar
+%20com%20Dra.%20Fernanda%20Bento%2C%20voc%C3%AA%20poderia
+%20me%20encaminhar%3F
+2. Roberta Venanzoni:
+wa.me/5514998762080?text=Ol%C3%A1%2C%20gostaria%20de%20falar
+%20com%20Roberta%20Venanzoni%2C%20voc%C3%AA%20poderia
+%20me%20encaminhar%3F
+3. Beatriz Azevedo:
+...?text=Ol%C3%A1%2C%20gostaria%20de%20falar%20com%20
+Beatriz%20Azevedo%2C%20voc%C3%AA%20poderia%20me%20encaminhar%3F
+Aplicar o mesmo padrão para TODOS os 15 profissionais:
+4. Mariana Guedes
+5. Dra. Erika Okada
+6. Dra. Maria Cláudia Belei
+7. Dr. Pedro Tosi
+8. Lígia Pichinin ← nome corrigido
+9. Márcio Magnani
+10. Halina
+11. Dr. Rafael Malfará ← nome corrigido
+12. Dr. Luiz Felipe
+13. Dra. Lorena Bravo
+14. Sthefania Lorenzetti
+15. João Pedro Diniz
+A mensagem segue sempre o mesmo padrão:
+"Olá, gostaria de falar com [NOME], você poderia me encaminhar?"
+O número WhatsApp é o MESMO para todos: 5514998762080
+O que muda é apenas o ?text= com o nome do profissional.
+=== CORREÇÃO 4: FOTO ROBERTA VENANZONI ===
+A foto da Roberta Venanzoni será atualizada pelo operador.
+Preparar para fácil substituição do src da imagem.
+=== CORREÇÃO 5: FOTO LÍGIA PICHININ ===
+A Lígia Pichinin ainda não tem foto no sistema.
+Criar card com placeholder de imagem (silhueta de pessoa
+em tom dourado sutil sobre fundo #141412).
+Quando o operador fornecer a foto, basta substituir o src.
+Exemplo no array de dados:
+{ name: 'Lígia Pichinin',
+role: 'Enfermagem Estética',
+image: '/images/ligia-pichinin.jpg', // placeholder até foto chegar
+whatsapp: 'wa.me/5514998762080?text=Olá...' }
+=== ORDEM FINAL DOS PROFISSIONAIS (dentro do accordion) ===
+1. Dra. Fernanda Bento — Harmonização Facial (FUNDADORA, card 2 colunas)
+2. Roberta Venanzoni — Pilates (foto será atualizada)
+3. Beatriz Azevedo — Fisioterapia e Reabilitação
+4. Mariana Guedes — Psicoterapia Infantil
+5. Dra. Erika Okada — Otorrinolaringologia
+6. Dra. Maria Cláudia Belei — Médica Focada em Geriatria
+7. Dr. Pedro Tosi — Médico Focado em Ortopedia
+8. Lígia Pichinin — Enfermagem Estética (foto placeholder)
+9. Márcio Magnani — Nutricionista
+10. Halina — Nutricionista
+11. Dr. Rafael Malfará — Osteopatia
+12. Dr. Luiz Felipe — Cirurgião Dentista Focado em Estética
+13. Dra. Lorena Bravo — Cirurgiã Dentista
+14. Sthefania Lorenzetti — Psicologia
+15. João Pedro Diniz — Assessor Jurídico MBW
+=== ESTRUTURA FINAL DAS SEÇÕES ===
+Header: Logo MBW + "Espaço Integrativo" (manter como está)
+NÃO TER card hero da Dra. Fernanda fora — REMOVER
+Accordion 1: "Nossa Equipe" (15 profissionais, grid 2 colunas)
+→ Dra. Fernanda como primeira, card span 2 colunas, destaque
+→ Demais em grid normal 2 colunas
+→ TODOS com link WhatsApp personalizado
+Accordion 2: "Fale Conosco" (manter como está)
+Accordion 3: "Redes Sociais" (manter como está)
+Accordion 4: "Localização e Acesso" (manter, sem "Em breve")
+Footer: Desenvolvido por AOOBA Mkt (manter)
+=== NÃO FAZER ===
+- NÃO manter Dra. Fernanda como card separado fora do accordion
+- NÃO usar links WhatsApp sem ?text= personalizado
+- NÃO escrever "Picinin" — é "Pichinin" com CH
+- NÃO escrever "Malfaré" — é "Malfará" com acento no A
+- NÃO quebrar as animações e glassmorphism que já funcionam
+- NÃO alterar a paleta de cores ou fontes já implementadas
+- NÃO remover profissionais da lista
+03 Checklist de Validação v2
+■ Card hero da Dra. Fernanda REMOVIDO de fora do accordion
+■ Dra. Fernanda é a PRIMEIRA dentro de "Nossa Equipe" (card span 2 colunas)
+■ Dra. Fernanda tem badge FUNDADORA + "Harmonização Facial"
+■ Dra. Fernanda tem link WhatsApp com mensagem personalizada
+■ "Lígia Pichinin" (com CH) — Enfermagem Estética
+■ "Dr. Rafael Malfará" (acento no A, não no E)
+■ TODOS os 15 profissionais têm link WhatsApp funcionando
+■ TODOS os links WhatsApp têm ?text= com nome personalizado
+■ Mensagem padrão: "Olá, gostaria de falar com [NOME], você poderia me encaminhar?"
+■ Lígia Pichinin tem card com placeholder de foto
+■ Roberta Venanzoni preparada para atualização de foto
+■ Grid 2 colunas mantido para equipe
+■ Animações, glassmorphism e hovers mantidos
+■ Funciona em 375x812 (iPhone SE) e 390x844 (iPhone 14)
+■ Todas as seções accordion abrem e fecham corretamente
