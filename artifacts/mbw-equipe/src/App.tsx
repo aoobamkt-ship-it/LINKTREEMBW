@@ -32,7 +32,7 @@ function waLink(name: string): string {
 // ── team data ───────────────────────────────────────────────────────────
 const teamMembers = [
   // Fernanda is rendered separately as a span-2 featured card
-  { name: "Roberta Venanzoni",          specialty: "Pilates",                               photo: "/assets/equipe/roberta-venanzoni.jpg",    pos: "center top"    },
+  { name: "Roberta Venanzoni",          specialty: "Fisioterapia",                               photo: "/assets/equipe/roberta-venanzoni.jpg",    pos: "center top"    },
   { name: "Beatriz Azevedo",            specialty: "Fisioterapia e Reabilitação",            photo: "/assets/equipe/beatriz-azevedo.png",      pos: "center top"    },
   { name: "Mariana Guedes",             specialty: "Psicoterapia Infantil",                  photo: "/assets/equipe/mariana-guedes.png",       pos: "center center" },
   { name: "Dra. Erika Okada",           specialty: "Otorrinolaringologia",                   photo: "/assets/equipe/erika-okada.png",          pos: "center center" },
@@ -44,7 +44,7 @@ const teamMembers = [
   { name: "Dr. Rafael Malfará",         specialty: "Osteopatia",                             photo: "/assets/equipe/rafael-malfara.png",       pos: "center top"    },
   { name: "Dr. Luiz Felipe",            specialty: "Cirurgião Dentista Focado em Estética",  photo: "/assets/equipe/luiz-felipe.png",          pos: "80% top"       },
   { name: "Dra. Lorena Bravo",          specialty: "Cirurgiã Dentista",                      photo: "/assets/equipe/lorena-bravo.png",         pos: "center top"    },
-  { name: "Sthefania Lorenzetti",       specialty: "Psicologia",                             photo: "/assets/equipe/sthefania-lorenzetti.png", pos: "center top"    },
+  { name: "Sthefania Lorenzetti",       specialty: "Psicóloga",                             photo: "/assets/equipe/sthefania-lorenzetti.png", pos: "center top"    },
   { name: "João Pedro Diniz",           specialty: "Assessor Jurídico MBW",                  photo: "/assets/equipe/joao-pedro-diniz.png",     pos: "center top"    },
 ];
 
@@ -116,8 +116,9 @@ function FeaturedCard() {
               style={{
                 position: "absolute", inset: 0,
                 width: "100%", height: "100%",
-                objectFit: "cover",
-                objectPosition: "center 15%",
+                objectFit: "contain",
+                objectPosition: "center center",
+                background: BG_SURF,
               }}
             />
           )}
